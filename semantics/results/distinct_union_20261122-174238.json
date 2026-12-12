@@ -1,0 +1,1352 @@
+{
+ "_meta": {
+  "started": "2026-11-22T17:37:23+02:00",
+  "argv": [
+   "data/go/go-basic.obo"
+  ],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   0.361328125,
+   0.689453125,
+   1.06494140625
+  ],
+  "git_commit": "7391d66",
+  "script_modified": false,
+  "repeat": null,
+  "timeout_s": 10,
+  "K": null,
+  "script": "distinct_union.py",
+  "go_file": "go-basic.obo"
+ },
+ "A_dup_edge": {
+  "anchor": [
+   "a",
+   "b"
+  ],
+  "edges": 4,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 8,
+    "iterations": 3
+   },
+   "row_distinct": {
+    "rows": 6,
+    "iterations": 3
+   },
+   "pg_distinct": {
+    "rows": 4,
+    "iterations": 3
+   },
+   "union": {
+    "rows": 4,
+    "iterations": 3
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 8,
+    "depth_iterations": 3,
+    "worktable_loops": [
+     3
+    ]
+   },
+   "distinct": {
+    "rows": 4,
+    "depth_iterations": 3,
+    "worktable_loops": [
+     3
+    ]
+   },
+   "union": {
+    "rows": 4,
+    "depth_iterations": null,
+    "worktable_loops": [
+     3
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 8,
+    "depth_iterations": 3
+   },
+   "distinct": {
+    "rows": 6,
+    "depth_iterations": 3
+   },
+   "union": {
+    "rows": 4,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "8\t3",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "8\t3",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "4",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "2": {
+     "stdout": "Error\t3636\tRecursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "3": {
+     "stdout": "4",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "8\t3",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "8\t3",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "2001\t3\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 1000. The query result may be incomplete",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "4",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "2": {
+     "stdout": "4\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 2. The query result may be incomplete",
+     "stderr": ""
+    },
+    "3": {
+     "stdout": "4",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "diamonds_k10": {
+  "anchor": [
+   "v0"
+  ],
+  "edges": 40,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 4093,
+    "iterations": 21
+   },
+   "row_distinct": {
+    "rows": 4093,
+    "iterations": 21
+   },
+   "pg_distinct": {
+    "rows": 31,
+    "iterations": 21
+   },
+   "union": {
+    "rows": 31,
+    "iterations": 21
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 4093,
+    "depth_iterations": 21,
+    "worktable_loops": [
+     21
+    ]
+   },
+   "distinct": {
+    "rows": 31,
+    "depth_iterations": 21,
+    "worktable_loops": [
+     21
+    ]
+   },
+   "union": {
+    "rows": 31,
+    "depth_iterations": null,
+    "worktable_loops": [
+     21
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 4093,
+    "depth_iterations": 21
+   },
+   "distinct": {
+    "rows": 4093,
+    "depth_iterations": 21
+   },
+   "union": {
+    "rows": 31,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "4093\t21",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4093\t21",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "31",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "31",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "20": {
+     "stdout": "Error\t3636\tRecursive query aborted after 21 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 21 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "21": {
+     "stdout": "31",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "4093\t21",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4093\t21",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "29721\t21\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 1000. The query result may be incomplete",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "31",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "31",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "20": {
+     "stdout": "31\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 20. The query result may be incomplete",
+     "stderr": ""
+    },
+    "21": {
+     "stdout": "31",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "cycle_123": {
+  "anchor": [
+   1
+  ],
+  "edges": 3,
+  "prediction": {
+   "cycle": true,
+   "union": {
+    "rows": 3,
+    "iterations": 3
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "timeout_s": 10
+   },
+   "distinct": {
+    "timeout_s": 10
+   },
+   "union": {
+    "rows": 3,
+    "depth_iterations": null,
+    "worktable_loops": [
+     3
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "timeout_s": 10
+   },
+   "distinct": {
+    "timeout_s": 10
+   },
+   "union": {
+    "rows": 3,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "Error\t3636\tRecursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "no_limit": {
+     "stdout": "Error\t3024\tQuery execution was interrupted, maximum statement execution time exceeded",
+     "stderr": "ERROR 3024 (HY000) at line 1: Query execution was interrupted, maximum statement execution time exceeded"
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "3",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "3",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "2": {
+     "stdout": "Error\t3636\tRecursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "3": {
+     "stdout": "3",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "1001\t1001\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 1000. The query result may be incomplete",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "500501\t1001\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 1000. The query result may be incomplete",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "3",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "3",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "2": {
+     "stdout": "3\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 2. The query result may be incomplete",
+     "stderr": ""
+    },
+    "3": {
+     "stdout": "3",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "GO_biological_process": {
+  "anchor": [
+   8150
+  ],
+  "edges": 57456,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 195559,
+    "iterations": 17
+   },
+   "row_distinct": {
+    "rows": 195559,
+    "iterations": 17
+   },
+   "pg_distinct": {
+    "rows": 47210,
+    "iterations": 17
+   },
+   "union": {
+    "rows": 23974,
+    "iterations": 14
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 195559,
+    "depth_iterations": 17,
+    "worktable_loops": [
+     17
+    ]
+   },
+   "distinct": {
+    "rows": 47210,
+    "depth_iterations": 17,
+    "worktable_loops": [
+     17
+    ]
+   },
+   "union": {
+    "rows": 23974,
+    "depth_iterations": null,
+    "worktable_loops": [
+     14
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 195559,
+    "depth_iterations": 17
+   },
+   "distinct": {
+    "rows": 195559,
+    "depth_iterations": 17
+   },
+   "union": {
+    "rows": 23974,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "195559\t17",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "195559\t17",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "13": {
+     "stdout": "Error\t3636\tRecursive query aborted after 14 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 14 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "14": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "195559\t17",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "195559\t17",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "13": {
+     "stdout": "23974\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 13. The query result may be incomplete",
+     "stderr": ""
+    },
+    "14": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "GO_molecular_function": {
+  "anchor": [
+   3674
+  ],
+  "edges": 57456,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 18616,
+    "iterations": 13
+   },
+   "row_distinct": {
+    "rows": 18616,
+    "iterations": 13
+   },
+   "pg_distinct": {
+    "rows": 13527,
+    "iterations": 13
+   },
+   "union": {
+    "rows": 10041,
+    "iterations": 10
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 18616,
+    "depth_iterations": 13,
+    "worktable_loops": [
+     13
+    ]
+   },
+   "distinct": {
+    "rows": 13527,
+    "depth_iterations": 13,
+    "worktable_loops": [
+     13
+    ]
+   },
+   "union": {
+    "rows": 10041,
+    "depth_iterations": null,
+    "worktable_loops": [
+     10
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 18616,
+    "depth_iterations": 13
+   },
+   "distinct": {
+    "rows": 18616,
+    "depth_iterations": 13
+   },
+   "union": {
+    "rows": 10041,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "18616\t13",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "18616\t13",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "9": {
+     "stdout": "Error\t3636\tRecursive query aborted after 10 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 10 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "10": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "18616\t13",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "18616\t13",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "9": {
+     "stdout": "10041\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 9. The query result may be incomplete",
+     "stderr": ""
+    },
+    "10": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "GO_cellular_component": {
+  "anchor": [
+   5575
+  ],
+  "edges": 57456,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 6288,
+    "iterations": 12
+   },
+   "row_distinct": {
+    "rows": 6288,
+    "iterations": 12
+   },
+   "pg_distinct": {
+    "rows": 4917,
+    "iterations": 12
+   },
+   "union": {
+    "rows": 4077,
+    "iterations": 11
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 6288,
+    "depth_iterations": 12,
+    "worktable_loops": [
+     12
+    ]
+   },
+   "distinct": {
+    "rows": 4917,
+    "depth_iterations": 12,
+    "worktable_loops": [
+     12
+    ]
+   },
+   "union": {
+    "rows": 4077,
+    "depth_iterations": null,
+    "worktable_loops": [
+     11
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 6288,
+    "depth_iterations": 12
+   },
+   "distinct": {
+    "rows": 6288,
+    "depth_iterations": 12
+   },
+   "union": {
+    "rows": 4077,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "6288\t12",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "6288\t12",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "10": {
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "11": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "6288\t12",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "6288\t12",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "10": {
+     "stdout": "4077\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete",
+     "stderr": ""
+    },
+    "11": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "GOdup5_biological_process": {
+  "anchor": [
+   8150
+  ],
+  "edges": 68917,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 546738,
+    "iterations": 17
+   },
+   "row_distinct": {
+    "rows": 195559,
+    "iterations": 17
+   },
+   "pg_distinct": {
+    "rows": 47210,
+    "iterations": 17
+   },
+   "union": {
+    "rows": 23974,
+    "iterations": 14
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 546738,
+    "depth_iterations": 17,
+    "worktable_loops": [
+     17
+    ]
+   },
+   "distinct": {
+    "rows": 47210,
+    "depth_iterations": 17,
+    "worktable_loops": [
+     17
+    ]
+   },
+   "union": {
+    "rows": 23974,
+    "depth_iterations": null,
+    "worktable_loops": [
+     14
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 546738,
+    "depth_iterations": 17
+   },
+   "distinct": {
+    "rows": 195559,
+    "depth_iterations": 17
+   },
+   "union": {
+    "rows": 23974,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "546738\t17",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "546738\t17",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "13": {
+     "stdout": "Error\t3636\tRecursive query aborted after 14 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 14 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "14": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "546738\t17",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "546738\t17",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "13": {
+     "stdout": "23974\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 13. The query result may be incomplete",
+     "stderr": ""
+    },
+    "14": {
+     "stdout": "23974",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "GOdup5_molecular_function": {
+  "anchor": [
+   3674
+  ],
+  "edges": 68917,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 51667,
+    "iterations": 13
+   },
+   "row_distinct": {
+    "rows": 18616,
+    "iterations": 13
+   },
+   "pg_distinct": {
+    "rows": 13527,
+    "iterations": 13
+   },
+   "union": {
+    "rows": 10041,
+    "iterations": 10
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 51667,
+    "depth_iterations": 13,
+    "worktable_loops": [
+     13
+    ]
+   },
+   "distinct": {
+    "rows": 13527,
+    "depth_iterations": 13,
+    "worktable_loops": [
+     13
+    ]
+   },
+   "union": {
+    "rows": 10041,
+    "depth_iterations": null,
+    "worktable_loops": [
+     10
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 51667,
+    "depth_iterations": 13
+   },
+   "distinct": {
+    "rows": 18616,
+    "depth_iterations": 13
+   },
+   "union": {
+    "rows": 10041,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "51667\t13",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "51667\t13",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "9": {
+     "stdout": "Error\t3636\tRecursive query aborted after 10 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 10 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "10": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "51667\t13",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "51667\t13",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "9": {
+     "stdout": "10041\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 9. The query result may be incomplete",
+     "stderr": ""
+    },
+    "10": {
+     "stdout": "10041",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "GOdup5_cellular_component": {
+  "anchor": [
+   5575
+  ],
+  "edges": 68917,
+  "prediction": {
+   "cycle": false,
+   "union_all": {
+    "rows": 21399,
+    "iterations": 12
+   },
+   "row_distinct": {
+    "rows": 6288,
+    "iterations": 12
+   },
+   "pg_distinct": {
+    "rows": 4917,
+    "iterations": 12
+   },
+   "union": {
+    "rows": 4077,
+    "iterations": 11
+   }
+  },
+  "PostgreSQL": {
+   "union_all": {
+    "rows": 21399,
+    "depth_iterations": 12,
+    "worktable_loops": [
+     12
+    ]
+   },
+   "distinct": {
+    "rows": 4917,
+    "depth_iterations": 12,
+    "worktable_loops": [
+     12
+    ]
+   },
+   "union": {
+    "rows": 4077,
+    "depth_iterations": null,
+    "worktable_loops": [
+     11
+    ]
+   },
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "union_all": {
+    "rows": 21399,
+    "depth_iterations": 12
+   },
+   "distinct": {
+    "rows": 6288,
+    "depth_iterations": 12
+   },
+   "union": {
+    "rows": 4077,
+    "depth_iterations": null
+   },
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "21399\t12",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "21399\t12",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    },
+    "no_limit": {
+     "stdout": "Error\t1235\tThis version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'",
+     "stderr": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "10": {
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "11": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "union_all": {
+    "default_limit": {
+     "stdout": "21399\t12",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "21399\t12",
+     "stderr": ""
+    }
+   },
+   "distinct": {
+    "default_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    },
+    "no_limit": {
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "union": {
+    "default_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    },
+    "no_limit": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "union_limits": {
+    "10": {
+     "stdout": "4077\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete",
+     "stderr": ""
+    },
+    "11": {
+     "stdout": "4077",
+     "stderr": ""
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ }
+}

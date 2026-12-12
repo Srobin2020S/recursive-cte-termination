@@ -1,0 +1,118 @@
+Pager usage is off.
+                                                      version                                                       
+--------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.6 (Debian 17.6-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+== T1 tree UNION ALL
+ id | lvl 
+----+-----
+  1 |   0
+  2 |   1
+  3 |   2
+(3 rows)
+
+== T3 rows per depth (Listing 1, Table 1)
+ depth | count 
+-------+-------
+     1 |     1
+     2 |     1
+     3 |     1
+     4 |     2
+     5 |     2
+     6 |     3
+     7 |     4
+     8 |     5
+(8 rows)
+
+== T4 EXPLAIN ANALYZE for T3 (WorkTable Scan)
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ CTE Scan on h (actual rows=19 loops=1)
+   CTE h
+     ->  Recursive Union (actual rows=19 loops=1)
+           ->  Result (actual rows=1 loops=1)
+           ->  Hash Join (actual rows=2 loops=8)
+                 Hash Cond: ("*VALUES*".column1 = h_1.id)
+                 ->  Values Scan on "*VALUES*" (actual rows=4 loops=7)
+                 ->  Hash (actual rows=2 loops=8)
+                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                       ->  WorkTable Scan on h h_1 (actual rows=2 loops=8)
+                             Filter: (depth < 8)
+                             Rows Removed by Filter: 1
+(12 rows)
+
+== E1 diamonds k=10 UNION ALL (Listing 2)
+ count | count | sum  
+-------+-------+------
+  4093 |    31 | 1024
+(1 row)
+
+== E1 diamonds k=10 UNION
+ count 
+-------
+    31
+(1 row)
+
+SET
+== G0 cycle UNION ALL, no guard (expected: timeout)
+psql:postgresql_tests.sql:53: ERROR:  canceling statement due to statement timeout
+== G1 cycle UNION, id only
+ id 
+----
+  1
+  2
+  3
+(3 rows)
+
+== G2 cycle UNION with level (expected: timeout)
+psql:postgresql_tests.sql:65: ERROR:  canceling statement due to statement timeout
+== G3 cycle UNION ALL, depth < 5
+ id | depth 
+----+-------
+  1 |     0
+  2 |     1
+  3 |     2
+  1 |     3
+  2 |     4
+  3 |     5
+(6 rows)
+
+== G4 cycle UNION ALL, path check (Listing 3)
+ id | depth |  path   
+----+-------+---------
+  1 |     0 | {1}
+  2 |     1 | {1,2}
+  3 |     2 | {1,2,3}
+(3 rows)
+
+== G5 cycle UNION ALL, CYCLE clause
+ id | is_cycle |       path        
+----+----------+-------------------
+  1 | f        | {(1)}
+  2 | f        | {(1),(2)}
+  3 | f        | {(1),(2),(3)}
+  1 | t        | {(1),(2),(3),(1)}
+(4 rows)
+
+== G6 LIMIT in recursive term (expected: error)
+psql:postgresql_tests.sql:91: ERROR:  LIMIT in a recursive query is not implemented
+LINE 3: ...LL SELECT e.id FROM e JOIN h ON e.manager_id = h.id LIMIT 9)
+                                                                     ^
+RESET
+== R1 aggregate in recursive term (expected: error)
+psql:postgresql_tests.sql:96: ERROR:  aggregate functions are not allowed in a recursive query's recursive term
+LINE 1: WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT count(*) F...
+                                                          ^
+== R2 window function in recursive term (allowed)
+ n 
+---
+ 1
+ 2
+ 3
+(3 rows)
+
+== R3 two self-references (expected: error)
+psql:postgresql_tests.sql:102: ERROR:  recursive reference to query "h" must not appear more than once
+LINE 1: ...) AS (SELECT 1 UNION ALL SELECT a.n + 1 FROM h a, h b WHERE ...
+                                                             ^

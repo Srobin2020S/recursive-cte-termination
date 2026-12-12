@@ -1,0 +1,15 @@
+{
+ "A_dup_edge": {
+  "rows": 2001,
+  "max_depth_plus_1": 3
+ },
+ "diamonds_k10": {
+  "rows": 29721,
+  "max_depth_plus_1": 21
+ },
+ "cycle_123": {
+  "rows": 500501,
+  "max_depth_plus_1": 1001
+ },
+ "_iterations": 1000
+}

@@ -1,0 +1,15 @@
+SQLite 3.54.1
+== T1 tree UNION ALL: 3 rows -> [(1, 0), (2, 1), (3, 2)]
+== T3 rows per depth: 8 rows -> [(1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 4), (8, 5)]
+== E1 diamonds k=10 UNION ALL: 1 rows -> [(4093, 31, 1024)]
+== E1 diamonds k=10 UNION: 1 rows -> [(31,)]
+== G0 cycle UNION ALL, no guard: ERROR interrupted
+== G1 cycle UNION, id only: 3 rows -> [(1,), (2,), (3,)]
+== G2 cycle UNION with level: ERROR interrupted
+== G3 cycle UNION ALL, depth < 5: 6 rows -> [(1, 0), (2, 1), (3, 2), (1, 3), (2, 4), (3, 5)]
+== G4 cycle UNION ALL, path check: 3 rows -> [(1, 0, ',1,'), (2, 1, ',1,2,'), (3, 2, ',1,2,3,')]
+== G5 cycle UNION ALL, LIMIT 9 in recursive CTE: 9 rows -> [(1,), (2,), (3,), (1,), (2,), (3,), (1,), (2,), (3,)]
+== R1 aggregate in recursive term: ERROR recursive aggregate queries not supported
+== R2 window function in recursive term: ERROR cannot use window functions in recursive queries
+== R3 two self-references: ERROR multiple references to recursive table: h
+== R4 CYCLE clause: ERROR near "CYCLE": syntax error

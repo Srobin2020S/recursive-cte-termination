@@ -1,0 +1,134 @@
+{
+ "_meta": {
+  "started": "2026-10-29T11:06:56+02:00",
+  "argv": [
+   "--n=1000000",
+   "--no-cycle"
+  ],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   1.13916015625,
+   1.0576171875,
+   1.23291015625
+  ],
+  "git_commit": "2bbfbb4",
+  "repeat": 3,
+  "timeout_s": 10,
+  "K": 2654435761
+ },
+ "1000000": {
+  "prediction": {
+   "cycle": false,
+   "L": 30,
+   "iterations": 31,
+   "size": 1000000,
+   "vertices": 1000000,
+   "deepest": 675635,
+   "t_alg": 2.3250954100003582,
+   "t_alg_runs": [
+    2.638978003000375,
+    2.3250954100003582,
+    2.273667290999583
+   ]
+  },
+  "prediction_cyclic": {
+   "cycle": true,
+   "t_alg": 0.7560099599995738,
+   "t_alg_runs": [
+    0.9375343669998983,
+    0.7200119670005733,
+    0.7560099599995738
+   ]
+  },
+  "SQLite": {
+   "rows": 1000000,
+   "iterations": 31,
+   "t_hier": 1.1932365940001546,
+   "cycle": null,
+   "t_cycle": null,
+   "cycle_cyclic": null,
+   "t_cycle_cyclic": null,
+   "cyclic_union_all": "timeout",
+   "runs": {
+    "t_hier": [
+     1.1932365940001546,
+     1.1943957619996581,
+     1.1919453769996835
+    ],
+    "t_cycle": null,
+    "t_cycle_cyclic": null
+   },
+   "version": "3.46.1"
+  },
+  "PostgreSQL": {
+   "rows": 1000000,
+   "iterations": 31,
+   "t_hier": 5.039487,
+   "cycle": null,
+   "t_cycle": null,
+   "cycle_cyclic": null,
+   "t_cycle_cyclic": null,
+   "cyclic_union_all": "timeout",
+   "runs": {
+    "t_hier": [
+     5.0401869999999995,
+     5.039487,
+     4.956173
+    ],
+    "t_cycle": [
+     null,
+     null,
+     null
+    ],
+    "t_cycle_cyclic": [
+     null,
+     null,
+     null
+    ]
+   },
+   "version": "17.6 (Debian 17.6-1.pgdg13+1)"
+  },
+  "MySQL": {
+   "rows": 1000000,
+   "iterations": 31,
+   "t_hier": 3.06841,
+   "cycle": null,
+   "t_cycle": null,
+   "cycle_cyclic": null,
+   "t_cycle_cyclic": null,
+   "cyclic_union_all": "timeout",
+   "runs": {
+    "h": [
+     3.983713,
+     2.917495,
+     3.06841
+    ],
+    "c": [],
+    "cc": []
+   },
+   "version": "8.4.13"
+  },
+  "MariaDB": {
+   "rows": 1000000,
+   "iterations": 31,
+   "t_hier": 2.257955,
+   "cycle": null,
+   "t_cycle": null,
+   "cycle_cyclic": null,
+   "t_cycle_cyclic": null,
+   "cyclic_union_all": "timeout",
+   "runs": {
+    "h": [
+     2.257955,
+     2.265764,
+     2.25428
+    ],
+    "c": [],
+    "cc": []
+   },
+   "version": "11.4.13-MariaDB-ubu2404"
+  }
+ }
+}

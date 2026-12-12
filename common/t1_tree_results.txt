@@ -1,0 +1,20 @@
+T1: hierarchy CEO -> IT -> HR (listing "Acyclic hierarchy of three vertices"), UNION ALL.
+Run on 2026-10-29. Result in every DBMS: (1,0), (2,1), (3,2).
+
+PostgreSQL 17.6 (postgres_container, psql -h localhost)
+1|0
+2|1
+3|2
+
+MySQL 8.4.13 (mysql_cte)
+1	0
+2	1
+3	2
+
+MariaDB 11.4.13-MariaDB-ubu2404 (mariadb:11.4.13, temporary container, data in tmpfs)
+1	0
+2	1
+3	2
+
+SQLite 3.46.1 (Python sqlite3, in-memory database)
+[(1, 0), (2, 1), (3, 2)]

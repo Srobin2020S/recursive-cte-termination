@@ -1,0 +1,3 @@
+repeated SQLite 3.54.1 {'union': 4, 'union_distinct': 4} | PG {'union': ('4', ['->  WorkTable Scan on h h_1 (actual rows=1.33 loops=3)'], ''), 'union_distinct': ('4', ['->  WorkTable Scan on h h_1 (actual rows=1.33 loops=3)'], '')}
+diamonds_k10 SQLite 3.54.1 {'union': 31, 'union_distinct': 31} | PG {'union': ('31', ['->  WorkTable Scan on h h_1 (actual rows=1.48 loops=21)'], ''), 'union_distinct': ('31', ['->  WorkTable Scan on h h_1 (actual rows=1.48 loops=21)'], '')}
+cycle SQLite 3.54.1 {'union': 3, 'union_distinct': 3} | PG {'union': ('3', ['->  WorkTable Scan on h h_1 (actual rows=1.00 loops=3)'], ''), 'union_distinct': ('3', ['->  WorkTable Scan on h h_1 (actual rows=1.00 loops=3)'], '')}

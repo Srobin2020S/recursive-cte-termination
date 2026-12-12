@@ -1,0 +1,35 @@
+== a=4
+Pager usage is off.
+SET
+ q | a | b 
+---+---+---
+ 1 | 4 | 0
+ 2 | 3 | 0
+ 1 | 2 | 0
+ 2 | 1 | 0
+ 1 | 0 | 0
+ 0 | 0 | 0
+(6 rows)
+
+RESET
+== a=6
+Pager usage is off.
+SET
+ q | a | b 
+---+---+---
+ 1 | 6 | 0
+ 2 | 5 | 0
+ 1 | 4 | 0
+ 2 | 3 | 0
+ 1 | 2 | 0
+ 2 | 1 | 0
+ 1 | 0 | 0
+ 0 | 0 | 0
+(8 rows)
+
+RESET
+== a=5
+Pager usage is off.
+SET
+psql:minsky_postgresql.sql:24: ERROR:  canceling statement due to statement timeout
+RESET

@@ -1,0 +1,32 @@
+{
+ "10000": {
+  "prediction": {
+   "cycle": false,
+   "L": 16,
+   "iterations": 17,
+   "size": 10000,
+   "vertices": 10000,
+   "deepest": 6134,
+   "t_alg": 0.010436448999826098
+  },
+  "prediction_cyclic": {
+   "cycle": true,
+   "t_alg": 0.0031221890003507724
+  }
+ },
+ "100000": {
+  "prediction": {
+   "cycle": false,
+   "L": 25,
+   "iterations": 26,
+   "size": 100000,
+   "vertices": 100000,
+   "deepest": 94563,
+   "t_alg": 0.1700439260002895
+  },
+  "prediction_cyclic": {
+   "cycle": true,
+   "t_alg": 0.05252002300039749
+  }
+ }
+}

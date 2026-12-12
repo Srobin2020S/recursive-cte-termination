@@ -1,0 +1,1174 @@
+{
+ "_meta": {
+  "started": "2026-11-26T12:06:01+02:00",
+  "argv": [
+   "data/go/go-basic.obo"
+  ],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   1.65380859375,
+   1.91455078125,
+   1.54248046875
+  ],
+  "git_commit": "3f0da25",
+  "script_modified": false,
+  "repeat": 3,
+  "timeout_s": 10,
+  "K": 2654435761
+ },
+ "chain_12x5": {
+  "blocks": 2,
+  "edges": 10,
+  "anchor": [
+   0
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 11,
+   "L1": 11,
+   "runs1": 6
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 11,
+   "max_d": 10,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 6,
+    "check_below": {
+     "limit": 5,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "chain_21x5": {
+  "blocks": 2,
+  "edges": 10,
+  "anchor": [
+   0
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 11,
+   "L1": 11,
+   "runs1": 7
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 11,
+   "max_d": 10,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 7,
+    "check_below": {
+     "limit": 6,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 11,
+    "max_d": 10,
+    "completed_at_hi": true,
+    "min_limit": 11,
+    "check_below": {
+     "limit": 10,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "chain_123x4": {
+  "blocks": 3,
+  "edges": 12,
+  "anchor": [
+   0
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 13,
+   "L1": 13,
+   "runs1": 5
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 13,
+   "max_d": 12,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 5,
+    "check_below": {
+     "limit": 4,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 9,
+    "check_below": {
+     "limit": 8,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "chain_321x4": {
+  "blocks": 3,
+  "edges": 12,
+  "anchor": [
+   0
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 13,
+   "L1": 13,
+   "runs1": 10
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 13,
+   "max_d": 12,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 10,
+    "check_below": {
+     "limit": 9,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "chain_1122x3": {
+  "blocks": 2,
+  "edges": 12,
+  "anchor": [
+   0
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 13,
+   "L1": 13,
+   "runs1": 10
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 13,
+   "max_d": 12,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 10,
+    "check_below": {
+     "limit": 9,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 10,
+    "check_below": {
+     "limit": 9,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 13,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "diamonds_k10": {
+  "blocks": 2,
+  "edges": 40,
+  "anchor": [
+   0
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 4093,
+   "L1": 21,
+   "runs1": 16
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 4093,
+   "max_d": 20,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 21,
+    "check_below": {
+     "limit": 20,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 16,
+    "check_below": {
+     "limit": 15,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 21,
+    "check_below": {
+     "limit": 20,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 31,
+    "check_below": {
+     "limit": 30,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 21,
+    "check_below": {
+     "limit": 20,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 21,
+    "check_below": {
+     "limit": 20,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 21,
+    "check_below": {
+     "limit": 20,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 4093,
+    "max_d": 20,
+    "completed_at_hi": true,
+    "min_limit": 21,
+    "check_below": {
+     "limit": 20,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "repeated": {
+  "blocks": 2,
+  "edges": 4,
+  "anchor": [
+   1,
+   2
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 8,
+   "L1": 3,
+   "runs1": 3
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 2, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 8,
+   "max_d": 2,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 8,
+    "max_d": 2,
+    "completed_at_hi": true,
+    "min_limit": 3,
+    "check_below": {
+     "limit": 2,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "cycle": {
+  "blocks": 2,
+  "edges": 3,
+  "anchor": [
+   1
+  ],
+  "prediction": {
+   "cycle": true
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 1, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "timeout_s": 10,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/blocks": {
+    "default_limit": {
+     "completed": false,
+     "stdout": "Error\t3636\tRecursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "no_limit": {
+     "completed": false,
+     "stdout": "Error\t3024\tQuery execution was interrupted, maximum statement execution time exceeded",
+     "stderr": "ERROR 3024 (HY000) at line 1: Query execution was interrupted, maximum statement execution time exceeded"
+    }
+   },
+   "index/blocks": {
+    "default_limit": {
+     "completed": false,
+     "stdout": "Error\t3636\tRecursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "no_limit": {
+     "completed": false,
+     "stdout": "Error\t3024\tQuery execution was interrupted, maximum statement execution time exceeded",
+     "stderr": "ERROR 3024 (HY000) at line 1: Query execution was interrupted, maximum statement execution time exceeded"
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/blocks": {
+    "default_limit": {
+     "completed": false,
+     "stdout": "1001\t1000\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 1000. The query result may be incomplete",
+     "stderr": ""
+    },
+    "no_limit": {
+     "completed": false,
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "index/blocks": {
+    "default_limit": {
+     "completed": false,
+     "stdout": "1001\t1000\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 1000. The query result may be incomplete",
+     "stderr": ""
+    },
+    "no_limit": {
+     "completed": false,
+     "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+     "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "go_is_a_8150": {
+  "blocks": 2,
+  "edges": 57456,
+  "anchor": [
+   8150
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 195559,
+   "L1": 17,
+   "runs1": 14
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...8150, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 195559,
+   "max_d": 16,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 195559,
+    "max_d": 16,
+    "completed_at_hi": true,
+    "min_limit": 17,
+    "check_below": {
+     "limit": 16,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 195559,
+    "max_d": 16,
+    "completed_at_hi": true,
+    "min_limit": 14,
+    "check_below": {
+     "limit": 13,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 195559,
+    "max_d": 16,
+    "completed_at_hi": true,
+    "min_limit": 17,
+    "check_below": {
+     "limit": 16,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 195559,
+    "max_d": 16,
+    "completed_at_hi": true,
+    "min_limit": 48,
+    "check_below": {
+     "limit": 47,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": null,
+    "max_d": null,
+    "completed_at_hi": false,
+    "min_limit": 1000,
+    "check_below": {
+     "limit": 999,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": null,
+    "max_d": null,
+    "completed_at_hi": false,
+    "min_limit": 1000,
+    "check_below": {
+     "limit": 999,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 195559,
+    "max_d": 16,
+    "completed_at_hi": true,
+    "min_limit": 17,
+    "check_below": {
+     "limit": 16,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 195559,
+    "max_d": 16,
+    "completed_at_hi": true,
+    "min_limit": 17,
+    "check_below": {
+     "limit": 16,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "go_is_a_3674": {
+  "blocks": 2,
+  "edges": 57456,
+  "anchor": [
+   3674
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 18616,
+   "L1": 13,
+   "runs1": 12
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...3674, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 18616,
+   "max_d": 12,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 18616,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 18616,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 12,
+    "check_below": {
+     "limit": 11,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 18616,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 18616,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 26,
+    "check_below": {
+     "limit": 25,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": null,
+    "max_d": null,
+    "completed_at_hi": false,
+    "min_limit": 1000,
+    "check_below": {
+     "limit": 999,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": null,
+    "max_d": null,
+    "completed_at_hi": false,
+    "min_limit": 1000,
+    "check_below": {
+     "limit": 999,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 18616,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 18616,
+    "max_d": 12,
+    "completed_at_hi": true,
+    "min_limit": 13,
+    "check_below": {
+     "limit": 12,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "go_is_a_5575": {
+  "blocks": 2,
+  "edges": 57456,
+  "anchor": [
+   5575
+  ],
+  "prediction": {
+   "cycle": false,
+   "rows": 6288,
+   "L1": 12,
+   "runs1": 10
+  },
+  "PostgreSQL": {
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...5575, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "SQLite": {
+   "rows": 6288,
+   "max_d": 11,
+   "version": "3.54.1"
+  },
+  "MySQL": {
+   "no_index/single": {
+    "rows": 6288,
+    "max_d": 11,
+    "completed_at_hi": true,
+    "min_limit": 12,
+    "check_below": {
+     "limit": 11,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": 6288,
+    "max_d": 11,
+    "completed_at_hi": true,
+    "min_limit": 10,
+    "check_below": {
+     "limit": 9,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 6288,
+    "max_d": 11,
+    "completed_at_hi": true,
+    "min_limit": 12,
+    "check_below": {
+     "limit": 11,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 6288,
+    "max_d": 11,
+    "completed_at_hi": true,
+    "min_limit": 25,
+    "check_below": {
+     "limit": 24,
+     "completed": false
+    }
+   },
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "no_index/single": {
+    "rows": null,
+    "max_d": null,
+    "completed_at_hi": false,
+    "min_limit": 1000,
+    "check_below": {
+     "limit": 999,
+     "completed": false
+    }
+   },
+   "no_index/blocks": {
+    "rows": null,
+    "max_d": null,
+    "completed_at_hi": false,
+    "min_limit": 1000,
+    "check_below": {
+     "limit": 999,
+     "completed": false
+    }
+   },
+   "index/single": {
+    "rows": 6288,
+    "max_d": 11,
+    "completed_at_hi": true,
+    "min_limit": 12,
+    "check_below": {
+     "limit": 11,
+     "completed": false
+    }
+   },
+   "index/blocks": {
+    "rows": 6288,
+    "max_d": 11,
+    "completed_at_hi": true,
+    "min_limit": 12,
+    "check_below": {
+     "limit": 11,
+     "completed": false
+    }
+   },
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ }
+}

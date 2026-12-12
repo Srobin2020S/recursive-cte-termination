@@ -1,0 +1,1126 @@
+{
+ "_meta": {
+  "started": "2026-12-13T14:42:31+02:00",
+  "argv": [
+   "../../experiments/data/go/go-basic.obo"
+  ],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   1.4169921875,
+   1.37939453125,
+   0.7880859375
+  ],
+  "git_commit": "6bf3d05",
+  "script_modified": false,
+  "repeat": 3,
+  "timeout_s": 120,
+  "K": 2654435761,
+  "script": "followup_checks.py",
+  "go_file": "go-basic.obo",
+  "containers": {
+   "pg_latest": {
+    "image_id": "sha256:5a77e74790db59ebbb156886fe2b765c845edb1a46b3a3b6a6587a8219774a7b",
+    "repo_digests": [
+     "postgres@sha256:fe9ef8058929c976110d4b75d9b939e61a590ba1e105e609e891c71bb39a8944"
+    ]
+   },
+   "mysql_latest": {
+    "image_id": "sha256:8959d7c84ab820313180f705e0fe6a177984bda6837fb2fbde78e90ea0dd6f94",
+    "repo_digests": [
+     "mysql@sha256:9092489f49fb59c4ba6c1425c6a59f71f864f24bf4339a5a26b718adc7a8b343"
+    ]
+   },
+   "mariadb_latest": {
+    "image_id": "sha256:9606a92b7a4a4fb20c177fbb90fd08d7b60b8aa7a25c22107c6fafcc7d430c2f",
+    "repo_digests": [
+     "mariadb@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d"
+    ]
+   }
+  },
+  "versions": {
+   "PostgreSQL": "19.0 (Debian 19.0-1.pgdg13+1)",
+   "MySQL": "26.10.0",
+   "MariaDB": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "aggregates": {
+  "MySQL/default/aggregate": {
+   "status": "error",
+   "stdout": "Error\t3575\tRecursive Common Table Expression 'h' can contain neither aggregation nor window functions in recursive query block",
+   "stderr": "ERROR 3575 (HY000) at line 1: Recursive Common Table Expression 'h' can contain neither aggregation nor window functions in recursive query block"
+  },
+  "MySQL/default/window": {
+   "status": "error",
+   "stdout": "Error\t3575\tRecursive Common Table Expression 'h' can contain neither aggregation nor window functions in recursive query block",
+   "stderr": "ERROR 3575 (HY000) at line 1: Recursive Common Table Expression 'h' can contain neither aggregation nor window functions in recursive query block"
+  },
+  "MySQL/standard_compliant_cte_value": [
+   "",
+   "ERROR 1193 (HY000) at line 1: Unknown system variable 'standard_compliant_cte'"
+  ],
+  "MariaDB/default/aggregate": {
+   "status": "error",
+   "stdout": "Error\t4008\tRestrictions imposed on recursive definitions are violated for table 'h'",
+   "stderr": "--------------\nWITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT MAX(n) + 1 FROM h WHERE n < 5) SELECT * FROM h\n--------------\n\nERROR 4008 (HY000) at line 1: Restrictions imposed on recursive definitions are violated for table 'h'"
+  },
+  "MariaDB/default/window": {
+   "status": "error",
+   "stdout": "Error\t4008\tRestrictions imposed on recursive definitions are violated for table 'h'",
+   "stderr": "--------------\nWITH RECURSIVE h(n, r) AS (SELECT 1, 1 UNION ALL SELECT n + 1, ROW_NUMBER() OVER (ORDER BY n) FROM h WHERE n < 5) SELECT * FROM h\n--------------\n\nERROR 4008 (HY000) at line 1: Restrictions imposed on recursive definitions are violated for table 'h'"
+  },
+  "MariaDB/standard_compliant_cte_0/aggregate": {
+   "status": "ok",
+   "stdout": "1\n2",
+   "stderr": ""
+  },
+  "MariaDB/standard_compliant_cte_0/window": {
+   "status": "timeout",
+   "stdout": "Error\t1969\tQuery was interrupted: execution time limit 10.0 sec exceeded",
+   "stderr": "ERROR 1969 (70100) at line 1: Query was interrupted: execution time limit 10.0 sec exceeded"
+  },
+  "MariaDB/standard_compliant_cte_value": [
+   "1",
+   ""
+  ],
+  "PostgreSQL/default/aggregate": {
+   "stdout": "",
+   "stderr": "ERROR:  aggregate functions are not allowed in a recursive query's recursive term\nLINE 1: WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT MAX(n) + 1...\n                                                          ^"
+  },
+  "PostgreSQL/default/window": {
+   "stdout": "1|1\n2|1\n3|1\n4|1\n5|1",
+   "stderr": ""
+  }
+ },
+ "pg_multi_forms": {
+  "flat": {
+   "query": "WITH RECURSIVE h(id, d) AS (SELECT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p = h.id WHERE e.t = 1 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p = h.id WHERE e.t = 2) SELECT COUNT(*), MAX(d) FROM h",
+   "stdout": "",
+   "stderr": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...CT 0, 0 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^"
+  },
+  "parenthesized": {
+   "query": "WITH RECURSIVE h(id, d) AS (SELECT 0, 0 UNION ALL (SELECT e.c, h.d + 1 FROM e JOIN h ON e.p = h.id WHERE e.t = 1 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p = h.id WHERE e.t = 2)) SELECT COUNT(*), MAX(d) FROM h",
+   "stdout": "",
+   "stderr": "ERROR:  recursive reference to query \"h\" must not appear more than once\nLINE 1: ...e.t = 1 UNION ALL SELECT e.c, h.d + 1 FROM e JOIN h ON e.p =...\n                                                             ^"
+  }
+ },
+ "multi_plans": {
+  "chain_12x5": {
+   "prediction": {
+    "cycle": false,
+    "rows": 11,
+    "L1": 11,
+    "runs1": 6
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 6,
+    "below": {
+     "limit": 5,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 6 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=11.6..11.6 rows=1)\n    -> Table scan on h  (cost=10.4..11.2 rows=1.5)\n        -> Materialize recursive CTE h  (cost=8.71..8.71 rows=1.5)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.08 rows=0.2)\n                    -> Filter: (e.t = 1)  (cost=0.625 rows=1)\n                        -> Table scan on e  (cost=0.625 rows=10)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.29 rows=0.3)\n                    -> Filter: (e.t = 2)  (cost=0.417 rows=1)\n                        -> Table scan on e  (cost=0.417 rows=10)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=11.6..11.6 rows=1) (actual time=2.12..2.12 rows=1 loops=1)\n    -> Table scan on h  (cost=10.4..11.2 rows=1.5) (actual time=1.7..1.7 rows=11 loops=1)\n        -> Materialize recursive CTE h  (cost=8.71..8.71 rows=1.5) (actual time=1.7..1.7 rows=11 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0.416..0.416 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.08 rows=0.2) (actual time=0.156..0.161 rows=0.833 loops=6)\n                    -> Filter: (e.t = 1)  (cost=0.625 rows=1) (actual time=0.025..0.0333 rows=5 loops=6)\n                        -> Table scan on e  (cost=0.625 rows=10) (actual time=0.00397..0.0111 rows=10 loops=6)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=832e-6..938e-6 rows=1.83 loops=6)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.29 rows=0.3) (actual time=0.00936..0.0126 rows=0.833 loops=6)\n                    -> Filter: (e.t = 2)  (cost=0.417 rows=1) (actual time=0.00289..0.00917 rows=5 loops=6)\n                        -> Table scan on e  (cost=0.417 rows=10) (actual time=0.00185..0.00806 rows=10 loops=6)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=360e-6..471e-6 rows=1.83 loops=6)\n"
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=10.5..10.5 rows=1)\n    -> Table scan on h  (cost=9.33..10.2 rows=1.5)\n        -> Materialize recursive CTE h  (cost=7.66..7.66 rows=1.5)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.43 rows=0.2)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2)\n                        -> Scan new records on h  (cost=2.73 rows=2)\n                    -> Filter: (e.t = 1)  (cost=0.255 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.255 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.89 rows=0.3)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3)\n                        -> Scan new records on h  (cost=2.84 rows=3)\n                    -> Filter: (e.t = 2)  (cost=0.253 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.253 rows=1)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=10.5..10.5 rows=1) (actual time=3.58..3.58 rows=1 loops=1)\n    -> Table scan on h  (cost=9.33..10.2 rows=1.5) (actual time=3.56..3.57 rows=11 loops=1)\n        -> Materialize recursive CTE h  (cost=7.66..7.66 rows=1.5) (actual time=3.56..3.56 rows=11 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0.00113..0.0013 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.43 rows=0.2) (actual time=0.0244..0.533 rows=0.833 loops=6)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2) (actual time=0.00315..0.00501 rows=1.83 loops=6)\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=0.00208..0.00288 rows=1.83 loops=6)\n                    -> Filter: (e.t = 1)  (cost=0.255 rows=0.1) (actual time=0.284..0.286 rows=0.455 loops=11)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.255 rows=1) (actual time=0.0121..0.0178 rows=0.909 loops=11)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.89 rows=0.3) (actual time=0.0242..0.0353 rows=0.833 loops=6)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3) (actual time=0.00516..0.0065 rows=1.83 loops=6)\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=0.00386..0.00465 rows=1.83 loops=6)\n                    -> Filter: (e.t = 2)  (cost=0.253 rows=0.1) (actual time=0.0128..0.0139 rows=0.455 loops=11)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.253 rows=1) (actual time=0.011..0.0127 rows=0.909 loops=11)\n"
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": [
+      11,
+      10
+     ],
+     "stdout": "11\t10\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.351226049\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 0.469062952,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 11,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.00234427,\n          \"r_other_time_ms\": 0.018612659,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.221178105,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.136544826,\n                            \"r_other_time_ms\": 0.037381305,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.022618196,\n                            \"r_other_time_ms\": 0.022332962,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.160408137,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.098209768,\n                            \"r_other_time_ms\": 0.028827058,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.016092902,\n                            \"r_other_time_ms\": 0.015973126,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": [
+      11,
+      10
+     ],
+     "stdout": "11\t10\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.298234846\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 0.399344869,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 11,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.002036195,\n          \"r_other_time_ms\": 0.015239985,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.170582426,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.099184691,\n                            \"r_other_time_ms\": 0.031004199,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.019520729,\n                            \"r_other_time_ms\": 0.01814581,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.134216711,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.082670622,\n                            \"r_other_time_ms\": 0.024331831,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.01350908,\n                            \"r_other_time_ms\": 0.013119668,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   }
+  },
+  "chain_21x5": {
+   "prediction": {
+    "cycle": false,
+    "rows": 11,
+    "L1": 11,
+    "runs1": 7
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 7,
+    "below": {
+     "limit": 6,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 7 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=11.6..11.6 rows=1)\n    -> Table scan on h  (cost=10.4..11.2 rows=1.5)\n        -> Materialize recursive CTE h  (cost=8.71..8.71 rows=1.5)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.08 rows=0.2)\n                    -> Filter: (e.t = 1)  (cost=0.625 rows=1)\n                        -> Table scan on e  (cost=0.625 rows=10)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.29 rows=0.3)\n                    -> Filter: (e.t = 2)  (cost=0.417 rows=1)\n                        -> Table scan on e  (cost=0.417 rows=10)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=11.6..11.6 rows=1) (actual time=0.235..0.235 rows=1 loops=1)\n    -> Table scan on h  (cost=10.4..11.2 rows=1.5) (actual time=0.228..0.231 rows=11 loops=1)\n        -> Materialize recursive CTE h  (cost=8.71..8.71 rows=1.5) (actual time=0.228..0.228 rows=11 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=333e-6..417e-6 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.08 rows=0.2) (actual time=0.0133..0.0165 rows=0.714 loops=7)\n                    -> Filter: (e.t = 1)  (cost=0.625 rows=1) (actual time=0.004..0.0124 rows=5 loops=7)\n                        -> Table scan on e  (cost=0.625 rows=10) (actual time=0.00253..0.0101 rows=10 loops=7)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=415e-6..546e-6 rows=1.57 loops=7)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.29 rows=0.3) (actual time=0.00775..0.0114 rows=0.714 loops=7)\n                    -> Filter: (e.t = 2)  (cost=0.417 rows=1) (actual time=0.00184..0.00948 rows=5 loops=6)\n                        -> Table scan on e  (cost=0.417 rows=10) (actual time=0.0015..0.00738 rows=10 loops=6)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=282e-6..420e-6 rows=1.57 loops=7)\n"
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=10.5..10.5 rows=1)\n    -> Table scan on h  (cost=9.33..10.2 rows=1.5)\n        -> Materialize recursive CTE h  (cost=7.66..7.66 rows=1.5)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.43 rows=0.2)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2)\n                        -> Scan new records on h  (cost=2.73 rows=2)\n                    -> Filter: (e.t = 1)  (cost=0.255 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.255 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.89 rows=0.3)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3)\n                        -> Scan new records on h  (cost=2.84 rows=3)\n                    -> Filter: (e.t = 2)  (cost=0.253 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.253 rows=1)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=10.5..10.5 rows=1) (actual time=0.249..0.249 rows=1 loops=1)\n    -> Table scan on h  (cost=9.33..10.2 rows=1.5) (actual time=0.239..0.242 rows=11 loops=1)\n        -> Materialize recursive CTE h  (cost=7.66..7.66 rows=1.5) (actual time=0.237..0.237 rows=11 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0.00126..0.00141 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.43 rows=0.2) (actual time=0.01..0.0147 rows=0.714 loops=7)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2) (actual time=0.00123..0.00168 rows=1.57 loops=7)\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=692e-6..882e-6 rows=1.57 loops=7)\n                    -> Filter: (e.t = 1)  (cost=0.255 rows=0.1) (actual time=0.00686..0.00735 rows=0.455 loops=11)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.255 rows=1) (actual time=0.0056..0.00664 rows=0.909 loops=11)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.89 rows=0.3) (actual time=0.00484..0.0102 rows=0.714 loops=7)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3) (actual time=710e-6..0.00118 rows=1.57 loops=7)\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=344e-6..548e-6 rows=1.57 loops=7)\n                    -> Filter: (e.t = 2)  (cost=0.253 rows=0.1) (actual time=0.00455..0.00507 rows=0.455 loops=11)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.253 rows=1) (actual time=0.0036..0.00454 rows=0.909 loops=11)\n"
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": [
+      11,
+      10
+     ],
+     "stdout": "11\t10\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.349193197\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 0.454532711,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 11,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.002441205,\n          \"r_other_time_ms\": 0.018418788,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.198967705,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.115831349,\n                            \"r_other_time_ms\": 0.040103288,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.022880033,\n                            \"r_other_time_ms\": 0.018774774,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.166327865,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.098912827,\n                            \"r_other_time_ms\": 0.030215905,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.016340811,\n                            \"r_other_time_ms\": 0.019398724,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     11,
+     10
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": [
+      11,
+      10
+     ],
+     "stdout": "11\t10\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"rows\": 1,\n                            \"cost\": 0.00272694,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.45040684\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 0.512250894,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 11,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.00253814,\n          \"r_other_time_ms\": 0.020824896,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.221972528,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.130809497,\n                            \"r_other_time_ms\": 0.042062603,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.026189754,\n                            \"r_other_time_ms\": 0.020961943,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.01521174,\n                      \"r_loops\": 11,\n                      \"r_total_time_ms\": 0.186194552,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"possible_keys\": [\"p\"],\n                            \"loops\": 1,\n                            \"r_loops\": 11,\n                            \"rows\": 10,\n                            \"r_rows\": 10,\n                            \"cost\": 0.0124848,\n                            \"r_table_time_ms\": 0.109560092,\n                            \"r_other_time_ms\": 0.034347347,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 11\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 10,\n                            \"r_loops\": 55,\n                            \"rows\": 1,\n                            \"r_rows\": 0.090909091,\n                            \"cost\": 0.00272694,\n                            \"r_table_time_ms\": 0.017593168,\n                            \"r_other_time_ms\": 0.022979196,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   }
+  },
+  "chain_123x4": {
+   "prediction": {
+    "cycle": false,
+    "rows": 13,
+    "L1": 13,
+    "runs1": 5
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     13,
+     12
+    ],
+    "hi": 1000,
+    "min_limit": 5,
+    "below": {
+     "limit": 4,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 5 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=17..17 rows=1)\n    -> Table scan on h  (cost=15.4..16.6 rows=1.83)\n        -> Materialize recursive CTE h  (cost=14..14 rows=1.83)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.26 rows=0.167)\n                    -> Filter: (e.t = 1)  (cost=0.715 rows=1)\n                        -> Table scan on e  (cost=0.715 rows=12)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.47 rows=0.25)\n                    -> Filter: (e.t = 2)  (cost=0.477 rows=1)\n                        -> Table scan on e  (cost=0.477 rows=12)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.89 rows=0.417)\n                    -> Filter: (e.t = 3)  (cost=0.286 rows=1)\n                        -> Table scan on e  (cost=0.286 rows=12)\n                    -> Hash\n                        -> Scan new records on h  (cost=3.06 rows=5)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=17..17 rows=1) (actual time=0.686..0.686 rows=1 loops=1)\n    -> Table scan on h  (cost=15.4..16.6 rows=1.83) (actual time=0.676..0.68 rows=13 loops=1)\n        -> Materialize recursive CTE h  (cost=14..14 rows=1.83) (actual time=0.675..0.675 rows=13 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=910e-6..0.00115 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.26 rows=0.167) (actual time=0.0317..0.0446 rows=0.8 loops=5)\n                    -> Filter: (e.t = 1)  (cost=0.715 rows=1) (actual time=0.008..0.0278 rows=4 loops=5)\n                        -> Table scan on e  (cost=0.715 rows=12) (actual time=0.007..0.0233 rows=12 loops=5)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=0.00101..0.00142 rows=2.6 loops=5)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.47 rows=0.25) (actual time=0.0251..0.0355 rows=0.8 loops=5)\n                    -> Filter: (e.t = 2)  (cost=0.477 rows=1) (actual time=0.00613..0.0235 rows=4 loops=5)\n                        -> Table scan on e  (cost=0.477 rows=12) (actual time=0.0037..0.0194 rows=12 loops=5)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=713e-6..0.00118 rows=2.6 loops=5)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=4.89 rows=0.417) (actual time=0.0306..0.0391 rows=0.8 loops=5)\n                    -> Filter: (e.t = 3)  (cost=0.286 rows=1) (actual time=0.00745..0.0228 rows=4 loops=5)\n                        -> Table scan on e  (cost=0.286 rows=12) (actual time=0.00334..0.0188 rows=12 loops=5)\n                    -> Hash\n                        -> Scan new records on h  (cost=3.06 rows=5) (actual time=661e-6..0.00114 rows=2.6 loops=5)\n"
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     13,
+     12
+    ],
+    "hi": 1000,
+    "min_limit": 9,
+    "below": {
+     "limit": 8,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 9 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=15.6..15.6 rows=1)\n    -> Table scan on h  (cost=13.8..15.1 rows=2)\n        -> Materialize recursive CTE h  (cost=12.6..12.6 rows=2)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.43 rows=0.2)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2)\n                        -> Scan new records on h  (cost=2.73 rows=2)\n                    -> Filter: (e.t = 1)  (cost=0.255 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.255 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.89 rows=0.3)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3)\n                        -> Scan new records on h  (cost=2.84 rows=3)\n                    -> Filter: (e.t = 2)  (cost=0.253 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.253 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=4.81 rows=0.5)\n                    -> Filter: (h.id is not null)  (cost=3.06 rows=5)\n                        -> Scan new records on h  (cost=3.06 rows=5)\n                    -> Filter: (e.t = 3)  (cost=0.252 rows=0.1)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.252 rows=1)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=15.6..15.6 rows=1) (actual time=0.314..0.314 rows=1 loops=1)\n    -> Table scan on h  (cost=13.8..15.1 rows=2) (actual time=0.303..0.307 rows=13 loops=1)\n        -> Materialize recursive CTE h  (cost=12.6..12.6 rows=2) (actual time=0.301..0.301 rows=13 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=819e-6..966e-6 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.43 rows=0.2) (actual time=0.0154..0.0222 rows=0.8 loops=5)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2) (actual time=0.00144..0.00228 rows=2.6 loops=5)\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=824e-6..0.00119 rows=2.6 loops=5)\n                    -> Filter: (e.t = 1)  (cost=0.255 rows=0.1) (actual time=0.00633..0.00685 rows=0.308 loops=13)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.255 rows=1) (actual time=0.00518..0.0062 rows=0.923 loops=13)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.89 rows=0.3) (actual time=0.0101..0.0158 rows=0.8 loops=5)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3) (actual time=855e-6..0.00167 rows=2.6 loops=5)\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=455e-6..822e-6 rows=2.6 loops=5)\n                    -> Filter: (e.t = 2)  (cost=0.253 rows=0.1) (actual time=0.00457..0.00488 rows=0.308 loops=13)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.253 rows=1) (actual time=0.00347..0.00436 rows=0.923 loops=13)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=4.81 rows=0.5) (actual time=0.0101..0.0154 rows=0.8 loops=5)\n                    -> Filter: (h.id is not null)  (cost=3.06 rows=5) (actual time=747e-6..0.00152 rows=2.6 loops=5)\n                        -> Scan new records on h  (cost=3.06 rows=5) (actual time=353e-6..708e-6 rows=2.6 loops=5)\n                    -> Filter: (e.t = 3)  (cost=0.252 rows=0.1) (actual time=0.00445..0.00479 rows=0.308 loops=13)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.252 rows=1) (actual time=0.00342..0.00425 rows=0.923 loops=13)\n"
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     13,
+     12
+    ],
+    "hi": 1000,
+    "min_limit": 13,
+    "below": {
+     "limit": 12,
+     "status": "limit",
+     "result": [
+      13,
+      12
+     ],
+     "stdout": "13\t12\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 12. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4,5>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.016083128,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 12,\n                            \"cost\": 0.0128108,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 12,\n                            \"rows\": 1,\n                            \"cost\": 0.003272328,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.016083128,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 12,\n                            \"cost\": 0.0128108,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 12,\n                            \"rows\": 1,\n                            \"cost\": 0.003272328,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 5,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.016083128,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 12,\n                            \"cost\": 0.0128108,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 3 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 12,\n                            \"rows\": 1,\n                            \"cost\": 0.003272328,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.423324614\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 0.913997414,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 13,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.002896912,\n          \"r_other_time_ms\": 0.020283954,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4,5>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.016083128,\n                      \"r_loops\": 13,\n                      \"r_total_time_ms\": 0.275031139,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 13,\n                            \"rows\": 12,\n                            \"r_rows\": 12,\n                            \"cost\": 0.0128108,\n                            \"r_table_time_ms\": 0.166203075,\n                            \"r_other_time_ms\": 0.051806254,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 13\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 33.33333333,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\",\n                            \"r_filtered\": 33.33333333\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 12,\n                            \"r_loops\": 52,\n                            \"rows\": 1,\n                            \"r_rows\": 0.076923077,\n                            \"cost\": 0.003272328,\n                            \"r_table_time_ms\": 0.031640963,\n                            \"r_other_time_ms\": 0.026512314,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.016083128,\n                      \"r_loops\": 13,\n                      \"r_total_time_ms\": 0.216403215,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 13,\n                            \"rows\": 12,\n                            \"r_rows\": 12,\n                            \"cost\": 0.0128108,\n                            \"r_table_time_ms\": 0.139404969,\n                            \"r_other_time_ms\": 0.040396879,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 13\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 33.33333333,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\",\n                            \"r_filtered\": 33.33333333\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 12,\n                            \"r_loops\": 52,\n                            \"rows\": 1,\n                            \"r_rows\": 0.076923077,\n                            \"cost\": 0.003272328,\n                            \"r_table_time_ms\": 0.021067234,\n                            \"r_other_time_ms\": 0.020808184,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 5,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.016083128,\n                      \"r_loops\": 13,\n                      \"r_total_time_ms\": 0.285447209,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 13,\n                            \"rows\": 12,\n                            \"r_rows\": 12,\n                            \"cost\": 0.0128108,\n                            \"r_table_time_ms\": 0.18546531,\n                            \"r_other_time_ms\": 0.056901477,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 13\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 33.33333333,\n                            \"attached_condition\": \"e.t = 3 and e.p is not null\",\n                            \"r_filtered\": 33.33333333\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 12,\n                            \"r_loops\": 52,\n                            \"rows\": 1,\n                            \"r_rows\": 0.076923077,\n                            \"cost\": 0.003272328,\n                            \"r_table_time_ms\": 0.020949687,\n                            \"r_other_time_ms\": 0.022260539,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     13,
+     12
+    ],
+    "hi": 1000,
+    "min_limit": 13,
+    "below": {
+     "limit": 12,
+     "status": "limit",
+     "result": [
+      13,
+      12
+     ],
+     "stdout": "13\t12\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 12. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4,5>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 2,\n                            \"cost\": 0.010089369,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"rows\": 1,\n                            \"cost\": 0.00527872,\n                            \"filtered\": 100,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"attached_condition\": \"e.t = 1\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 2,\n                            \"cost\": 0.010089369,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"rows\": 1,\n                            \"cost\": 0.00527872,\n                            \"filtered\": 100,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"attached_condition\": \"e.t = 2\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 5,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 2,\n                            \"cost\": 0.010089369,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"rows\": 1,\n                            \"cost\": 0.00527872,\n                            \"filtered\": 100,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"attached_condition\": \"e.t = 3\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.595204522\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 0.440806363,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 13,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.002859029,\n          \"r_other_time_ms\": 0.021731296,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4,5>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"r_loops\": 13,\n                      \"r_total_time_ms\": 0.139360958,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 13,\n                            \"rows\": 2,\n                            \"r_rows\": 1,\n                            \"cost\": 0.010089369,\n                            \"r_table_time_ms\": 0.006585461,\n                            \"r_other_time_ms\": 0.038137844,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\",\n                            \"r_filtered\": 100\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"r_loops\": 13,\n                            \"rows\": 1,\n                            \"r_index_rows\": 0.923076923,\n                            \"r_rows\": 0.923076923,\n                            \"cost\": 0.00527872,\n                            \"r_table_time_ms\": 0.082055585,\n                            \"r_other_time_ms\": 0.01608566,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 25\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 33.33333333,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"r_icp_filtered\": 100,\n                            \"attached_condition\": \"e.t = 1\",\n                            \"r_filtered\": 33.33333333\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"r_loops\": 13,\n                      \"r_total_time_ms\": 0.113852535,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 13,\n                            \"rows\": 2,\n                            \"r_rows\": 1,\n                            \"cost\": 0.010089369,\n                            \"r_table_time_ms\": 0.005270708,\n                            \"r_other_time_ms\": 0.026441563,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\",\n                            \"r_filtered\": 100\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"r_loops\": 13,\n                            \"rows\": 1,\n                            \"r_index_rows\": 0.923076923,\n                            \"r_rows\": 0.923076923,\n                            \"cost\": 0.00527872,\n                            \"r_table_time_ms\": 0.074194926,\n                            \"r_other_time_ms\": 0.011406033,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 25\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 33.33333333,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"r_icp_filtered\": 100,\n                            \"attached_condition\": \"e.t = 2\",\n                            \"r_filtered\": 33.33333333\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 5,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"r_loops\": 13,\n                      \"r_total_time_ms\": 0.084476735,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 13,\n                            \"rows\": 2,\n                            \"r_rows\": 1,\n                            \"cost\": 0.010089369,\n                            \"r_table_time_ms\": 0.005351488,\n                            \"r_other_time_ms\": 0.025177507,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\",\n                            \"r_filtered\": 100\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"r_loops\": 13,\n                            \"rows\": 1,\n                            \"r_index_rows\": 0.923076923,\n                            \"r_rows\": 0.923076923,\n                            \"cost\": 0.00527872,\n                            \"r_table_time_ms\": 0.047571749,\n                            \"r_other_time_ms\": 0.010253954,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 25\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 33.33333333,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"r_icp_filtered\": 100,\n                            \"attached_condition\": \"e.t = 3\",\n                            \"r_filtered\": 33.33333333\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   }
+  },
+  "diamonds_k10": {
+   "prediction": {
+    "cycle": false,
+    "rows": 4093,
+    "L1": 21,
+    "runs1": 16
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4093,
+     20
+    ],
+    "hi": 1000,
+    "min_limit": 16,
+    "below": {
+     "limit": 15,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 16 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=16.8..16.8 rows=1)\n    -> Table scan on h  (cost=16.3..16.5 rows=1.13)\n        -> Materialize recursive CTE h  (cost=14..14 rows=1.13)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=6.78 rows=0.05)\n                    -> Filter: (e.t = 1)  (cost=1.98 rows=1)\n                        -> Table scan on e  (cost=1.98 rows=40)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=6.99 rows=0.075)\n                    -> Filter: (e.t = 2)  (cost=1.32 rows=1)\n                        -> Table scan on e  (cost=1.32 rows=40)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=16.8..16.8 rows=1) (actual time=7.62..7.62 rows=1 loops=1)\n    -> Table scan on h  (cost=16.3..16.5 rows=1.13) (actual time=6.03..7 rows=4093 loops=1)\n        -> Materialize recursive CTE h  (cost=14..14 rows=1.13) (actual time=6.03..6.03 rows=4093 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=908e-6..0.00106 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=6.78 rows=0.05) (actual time=0.115..0.156 rows=128 loops=16)\n                    -> Filter: (e.t = 1)  (cost=1.98 rows=1) (actual time=0.0039..0.0531 rows=20 loops=16)\n                        -> Table scan on e  (cost=1.98 rows=40) (actual time=0.00339..0.045 rows=40 loops=16)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=429e-6..0.0259 rows=256 loops=16)\n            -> Repeat until convergence\n                -> Inner hash join (e.p = h.id)  (cost=6.99 rows=0.075) (actual time=0.112..0.153 rows=128 loops=16)\n                    -> Filter: (e.t = 2)  (cost=1.32 rows=1) (actual time=0.00407..0.0524 rows=20 loops=16)\n                        -> Table scan on e  (cost=1.32 rows=40) (actual time=0.0024..0.0455 rows=40 loops=16)\n                    -> Hash\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=321e-6..0.0254 rows=256 loops=16)\n"
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4093,
+     20
+    ],
+    "hi": 1000,
+    "min_limit": 31,
+    "below": {
+     "limit": 30,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 31 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "explain_tree": "-> Aggregate: count(0), max(h.d)  (cost=11.2..11.2 rows=1)\n    -> Table scan on h  (cost=9.79..10.8 rows=1.67)\n        -> Materialize recursive CTE h  (cost=8.28..8.28 rows=1.67)\n            -> Rows fetched before execution  (cost=0..0 rows=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.66 rows=0.267)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2)\n                        -> Scan new records on h  (cost=2.73 rows=2)\n                    -> Filter: (e.t = 1)  (cost=0.34 rows=0.133)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.34 rows=1.33)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=4.24 rows=0.4)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3)\n                        -> Scan new records on h  (cost=2.84 rows=3)\n                    -> Filter: (e.t = 2)  (cost=0.338 rows=0.133)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.338 rows=1.33)\n",
+    "explain_analyze": "-> Aggregate: count(0), max(h.d)  (cost=11.2..11.2 rows=1) (actual time=51.9..51.9 rows=1 loops=1)\n    -> Table scan on h  (cost=9.79..10.8 rows=1.67) (actual time=50.3..51.3 rows=4093 loops=1)\n        -> Materialize recursive CTE h  (cost=8.28..8.28 rows=1.67) (actual time=50.3..50.3 rows=4093 loops=1)\n            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=930e-6..0.00113 rows=1 loops=1)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=3.66 rows=0.267) (actual time=0.0088..2.03 rows=170 loops=12)\n                    -> Filter: (h.id is not null)  (cost=2.73 rows=2) (actual time=0.00123..0.108 rows=341 loops=12)\n                        -> Scan new records on h  (cost=2.73 rows=2) (actual time=660e-6..0.0486 rows=341 loops=12)\n                    -> Filter: (e.t = 1)  (cost=0.34 rows=0.133) (actual time=0.0039..0.00523 rows=0.5 loops=4093)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.34 rows=1.33) (actual time=0.00327..0.0047 rows=1 loops=4093)\n            -> Repeat until convergence\n                -> Nested loop inner join  (cost=4.24 rows=0.4) (actual time=0.00882..2 rows=170 loops=12)\n                    -> Filter: (h.id is not null)  (cost=2.84 rows=3) (actual time=955e-6..0.121 rows=341 loops=12)\n                        -> Scan new records on h  (cost=2.84 rows=3) (actual time=477e-6..0.055 rows=341 loops=12)\n                    -> Filter: (e.t = 2)  (cost=0.338 rows=0.133) (actual time=0.00457..0.00511 rows=0.5 loops=4093)\n                        -> Index lookup on e using p (p = h.id)  (cost=0.338 rows=1.33) (actual time=0.00323..0.00462 rows=1 loops=4093)\n"
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4093,
+     20
+    ],
+    "hi": 1000,
+    "min_limit": 21,
+    "below": {
+     "limit": 20,
+     "status": "limit",
+     "result": [
+      4093,
+      20
+     ],
+     "stdout": "4093\t20\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 20. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.02828256,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 40,\n                            \"cost\": 0.0173748,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 40,\n                            \"rows\": 1,\n                            \"cost\": 0.01090776,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.02828256,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 40,\n                            \"cost\": 0.0173748,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 40,\n                            \"rows\": 1,\n                            \"cost\": 0.01090776,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.330263549\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 7.795857185,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 4093,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.387858613,\n          \"r_other_time_ms\": 0.787672559,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.02828256,\n                      \"r_loops\": 21,\n                      \"r_total_time_ms\": 2.442986929,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 21,\n                            \"rows\": 40,\n                            \"r_rows\": 40,\n                            \"cost\": 0.0173748,\n                            \"r_table_time_ms\": 0.668125364,\n                            \"r_other_time_ms\": 0.204487436,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 21\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 1 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 40,\n                            \"r_loops\": 420,\n                            \"rows\": 1,\n                            \"r_rows\": 4.871428571,\n                            \"cost\": 0.01090776,\n                            \"r_table_time_ms\": 1.005611694,\n                            \"r_other_time_ms\": 1.431782524,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.02828256,\n                      \"r_loops\": 21,\n                      \"r_total_time_ms\": 2.340185556,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 21,\n                            \"rows\": 40,\n                            \"r_rows\": 40,\n                            \"cost\": 0.0173748,\n                            \"r_table_time_ms\": 0.611399373,\n                            \"r_other_time_ms\": 0.179746695,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 21\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"attached_condition\": \"e.t = 2 and e.p is not null\",\n                            \"r_filtered\": 50\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"key0\"],\n                            \"key\": \"key0\",\n                            \"key_length\": \"5\",\n                            \"used_key_parts\": [\"id\"],\n                            \"ref\": [\"cte_fu.e.p\"],\n                            \"loops\": 40,\n                            \"r_loops\": 420,\n                            \"rows\": 1,\n                            \"r_rows\": 4.871428571,\n                            \"cost\": 0.01090776,\n                            \"r_table_time_ms\": 1.023353051,\n                            \"r_other_time_ms\": 1.395820149,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"e.p = h.`id`\",\n                            \"r_filtered\": 100\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4093,
+     20
+    ],
+    "hi": 1000,
+    "min_limit": 21,
+    "below": {
+     "limit": 20,
+     "status": "limit",
+     "result": [
+      4093,
+      20
+     ],
+     "stdout": "4093\t20\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 20. The query result may be incomplete"
+    },
+    "explain_json": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"rows\": 2,\n          \"cost\": 0.010089369,\n          \"filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 2,\n                            \"cost\": 0.010089369,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"rows\": 1,\n                            \"cost\": 0.00527872,\n                            \"filtered\": 100,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"attached_condition\": \"e.t = 1\"\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"rows\": 2,\n                            \"cost\": 0.010089369,\n                            \"filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\"\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"rows\": 1,\n                            \"cost\": 0.00527872,\n                            \"filtered\": 100,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"attached_condition\": \"e.t = 2\"\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}",
+    "analyze_json": "{\n  \"query_optimization\": {\n    \"r_total_time_ms\": 0.339156511\n  },\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost\": 0.010089369,\n    \"r_loops\": 1,\n    \"r_total_time_ms\": 32.76537826,\n    \"nested_loop\": [\n      {\n        \"table\": {\n          \"table_name\": \"<derived2>\",\n          \"access_type\": \"ALL\",\n          \"loops\": 1,\n          \"r_loops\": 1,\n          \"rows\": 2,\n          \"r_rows\": 4093,\n          \"cost\": 0.010089369,\n          \"r_table_time_ms\": 0.380324414,\n          \"r_other_time_ms\": 0.799824547,\n          \"filtered\": 100,\n          \"r_total_filtered\": 100,\n          \"r_filtered\": 100,\n          \"materialized\": {\n            \"query_block\": {\n              \"recursive_union\": {\n                \"table_name\": \"<union2,3,4>\",\n                \"access_type\": \"ALL\",\n                \"r_loops\": 0,\n                \"r_rows\": null,\n                \"query_specifications\": [\n                  {\n                    \"query_block\": {\n                      \"select_id\": 2,\n                      \"table\": {\n                        \"message\": \"No tables used\"\n                      }\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 3,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"r_loops\": 21,\n                      \"r_total_time_ms\": 15.32705195,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 21,\n                            \"rows\": 2,\n                            \"r_rows\": 194.9047619,\n                            \"cost\": 0.010089369,\n                            \"r_table_time_ms\": 0.428996433,\n                            \"r_other_time_ms\": 1.032838209,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\",\n                            \"r_filtered\": 100\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"r_loops\": 4093,\n                            \"rows\": 1,\n                            \"r_index_rows\": 0.99975568,\n                            \"r_rows\": 0.99975568,\n                            \"cost\": 0.00527872,\n                            \"r_table_time_ms\": 12.70217684,\n                            \"r_other_time_ms\": 1.66555941,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 8185\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"r_icp_filtered\": 100,\n                            \"attached_condition\": \"e.t = 1\",\n                            \"r_filtered\": 50\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"query_block\": {\n                      \"select_id\": 4,\n                      \"operation\": \"UNION\",\n                      \"cost\": 0.015368089,\n                      \"r_loops\": 21,\n                      \"r_total_time_ms\": 15.19445918,\n                      \"nested_loop\": [\n                        {\n                          \"table\": {\n                            \"table_name\": \"<derived2>\",\n                            \"access_type\": \"ALL\",\n                            \"loops\": 1,\n                            \"r_loops\": 21,\n                            \"rows\": 2,\n                            \"r_rows\": 194.9047619,\n                            \"cost\": 0.010089369,\n                            \"r_table_time_ms\": 0.463618986,\n                            \"r_other_time_ms\": 0.998350473,\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 100,\n                            \"attached_condition\": \"h.`id` is not null\",\n                            \"r_filtered\": 100\n                          }\n                        },\n                        {\n                          \"table\": {\n                            \"table_name\": \"e\",\n                            \"access_type\": \"ref\",\n                            \"possible_keys\": [\"p\"],\n                            \"key\": \"p\",\n                            \"key_length\": \"9\",\n                            \"used_key_parts\": [\"p\"],\n                            \"ref\": [\"h.id\"],\n                            \"loops\": 2,\n                            \"r_loops\": 4093,\n                            \"rows\": 1,\n                            \"r_index_rows\": 0.99975568,\n                            \"r_rows\": 0.99975568,\n                            \"cost\": 0.00527872,\n                            \"r_table_time_ms\": 12.56835399,\n                            \"r_other_time_ms\": 1.654314378,\n                            \"r_engine_stats\": {\n                              \"pages_accessed\": 8185\n                            },\n                            \"filtered\": 100,\n                            \"r_total_filtered\": 50,\n                            \"index_condition\": \"e.p = h.`id`\",\n                            \"r_icp_filtered\": 100,\n                            \"attached_condition\": \"e.t = 2\",\n                            \"r_filtered\": 50\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          }\n        }\n      }\n    ]\n  }\n}"
+   }
+  },
+  "pg_distinct_plan_A": {
+   "query": "WITH RECURSIVE h(id, d) AS (SELECT 'a', 0 UNION ALL SELECT 'b', 0 UNION ALL SELECT DISTINCT e.c, h.d + 1 FROM e JOIN h ON e.p = h.id) SELECT COUNT(*), MAX(d) + 1 FROM h",
+   "plan": "Aggregate (actual rows=1.00 loops=1)\n  Buffers: shared hit=1\n  CTE h\n    ->  Recursive Union (actual rows=4.00 loops=1)\n          Storage: Memory  Maximum Storage: 33kB\n          Buffers: shared hit=1\n          ->  Append (actual rows=2.00 loops=1)\n                ->  Result (actual rows=1.00 loops=1)\n                ->  Result (actual rows=1.00 loops=1)\n          ->  HashAggregate (actual rows=0.67 loops=3)\n                Group Key: e.c, (h_1.d + 1)\n                Batches: 1  Memory Usage: 32kB\n                Buffers: shared hit=1\n                ->  Hash Join (actual rows=1.33 loops=3)\n                      Hash Cond: (h_1.id = e.p)\n                      Buffers: shared hit=1\n                      ->  WorkTable Scan on h h_1 (actual rows=1.33 loops=3)\n                      ->  Hash (actual rows=4.00 loops=1)\n                            Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                            Buffers: shared hit=1\n                            ->  Seq Scan on e (actual rows=4.00 loops=1)\n                                  Buffers: shared hit=1\n  ->  CTE Scan on h (actual rows=4.00 loops=1)\n        Storage: Memory  Maximum Storage: 17kB\n        Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=60 read=8\nPlanning Time: 1.263 ms\nExecution Time: 0.546 ms",
+   "stderr": ""
+  }
+ },
+ "union_min_limit": {
+  "A_dup_edge": {
+   "prediction": {
+    "rows": 4,
+    "iterations": 3
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": [
+      4
+     ],
+     "stdout": "4\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 2. The query result may be incomplete"
+    }
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": [
+      4
+     ],
+     "stdout": "4\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 2. The query result may be incomplete"
+    }
+   }
+  },
+  "diamonds_k10": {
+   "prediction": {
+    "rows": 31,
+    "iterations": 21
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     31
+    ],
+    "hi": 1000,
+    "min_limit": 21,
+    "below": {
+     "limit": 20,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 21 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     31
+    ],
+    "hi": 1000,
+    "min_limit": 21,
+    "below": {
+     "limit": 20,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 21 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     31
+    ],
+    "hi": 1000,
+    "min_limit": 21,
+    "below": {
+     "limit": 20,
+     "status": "limit",
+     "result": [
+      31
+     ],
+     "stdout": "31\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 20. The query result may be incomplete"
+    }
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     31
+    ],
+    "hi": 1000,
+    "min_limit": 21,
+    "below": {
+     "limit": 20,
+     "status": "limit",
+     "result": [
+      31
+     ],
+     "stdout": "31\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 20. The query result may be incomplete"
+    }
+   }
+  },
+  "cycle_123": {
+   "prediction": {
+    "rows": 3,
+    "iterations": 3
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     3
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     3
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 3 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     3
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": [
+      3
+     ],
+     "stdout": "3\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 2. The query result may be incomplete"
+    }
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     3
+    ],
+    "hi": 1000,
+    "min_limit": 3,
+    "below": {
+     "limit": 2,
+     "status": "limit",
+     "result": [
+      3
+     ],
+     "stdout": "3\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 2. The query result may be incomplete"
+    }
+   }
+  },
+  "GO_biological_process": {
+   "prediction": {
+    "rows": 23974,
+    "iterations": 14
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     23974
+    ],
+    "hi": 1000,
+    "min_limit": 14,
+    "below": {
+     "limit": 13,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 14 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     23974
+    ],
+    "hi": 1000,
+    "min_limit": 14,
+    "below": {
+     "limit": 13,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 14 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     23974
+    ],
+    "hi": 1000,
+    "min_limit": 14,
+    "below": {
+     "limit": 13,
+     "status": "limit",
+     "result": [
+      23974
+     ],
+     "stdout": "23974\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 13. The query result may be incomplete"
+    }
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     23974
+    ],
+    "hi": 1000,
+    "min_limit": 14,
+    "below": {
+     "limit": 13,
+     "status": "limit",
+     "result": [
+      23974
+     ],
+     "stdout": "23974\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 13. The query result may be incomplete"
+    }
+   }
+  },
+  "GO_molecular_function": {
+   "prediction": {
+    "rows": 10041,
+    "iterations": 10
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     10041
+    ],
+    "hi": 1000,
+    "min_limit": 10,
+    "below": {
+     "limit": 9,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 10 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     10041
+    ],
+    "hi": 1000,
+    "min_limit": 10,
+    "below": {
+     "limit": 9,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 10 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     10041
+    ],
+    "hi": 1000,
+    "min_limit": 10,
+    "below": {
+     "limit": 9,
+     "status": "limit",
+     "result": [
+      10041
+     ],
+     "stdout": "10041\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 9. The query result may be incomplete"
+    }
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     10041
+    ],
+    "hi": 1000,
+    "min_limit": 10,
+    "below": {
+     "limit": 9,
+     "status": "limit",
+     "result": [
+      10041
+     ],
+     "stdout": "10041\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 9. The query result may be incomplete"
+    }
+   }
+  },
+  "GO_cellular_component": {
+   "prediction": {
+    "rows": 4077,
+    "iterations": 11
+   },
+   "MySQL/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4077
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MySQL/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4077
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    }
+   },
+   "MariaDB/index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4077
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": [
+      4077
+     ],
+     "stdout": "4077\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete"
+    }
+   },
+   "MariaDB/no_index": {
+    "status_at_hi": "ok",
+    "result_at_hi": [
+     4077
+    ],
+    "hi": 1000,
+    "min_limit": 11,
+    "below": {
+     "limit": 10,
+     "status": "limit",
+     "result": [
+      4077
+     ],
+     "stdout": "4077\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete"
+    }
+   }
+  }
+ },
+ "cyclic_limits": {
+  "hierarchy_1e4": {
+   "acyclic_prediction": {
+    "cycle": false,
+    "L": 16,
+    "iterations": 17,
+    "size": 10000,
+    "vertices": 10000,
+    "deepest": 6134
+   },
+   "limits": {
+    "MySQL/170": {
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 171 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 171 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "MariaDB/170": {
+     "status": "limit",
+     "result": [
+      100001,
+      171
+     ],
+     "stdout": "100001\t171\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 170. The query result may be incomplete",
+     "stderr": ""
+    }
+   },
+   "predicted_rows_after_layers": {
+    "1": 1,
+    "2": 2,
+    "3": 89,
+    "4": 282,
+    "5": 882,
+    "6": 1762,
+    "7": 2920,
+    "8": 4360,
+    "9": 5934,
+    "10": 7266,
+    "11": 8372,
+    "12": 9064,
+    "13": 9535,
+    "14": 9800,
+    "15": 9944,
+    "16": 9989,
+    "17": 10000,
+    "18": 10001,
+    "19": 10002,
+    "20": 10089,
+    "21": 10282,
+    "22": 10882,
+    "23": 11762,
+    "24": 12920,
+    "25": 14360,
+    "26": 15934,
+    "27": 17266,
+    "28": 18372,
+    "29": 19064,
+    "30": 19535,
+    "31": 19800,
+    "32": 19944,
+    "33": 19989,
+    "34": 20000,
+    "35": 20001,
+    "36": 20002,
+    "37": 20089,
+    "38": 20282,
+    "39": 20882,
+    "40": 21762,
+    "41": 22920,
+    "42": 24360,
+    "43": 25934,
+    "44": 27266,
+    "45": 28372,
+    "46": 29064,
+    "47": 29535,
+    "48": 29800,
+    "49": 29944,
+    "50": 29989,
+    "51": 30000,
+    "52": 30001,
+    "53": 30002,
+    "54": 30089,
+    "55": 30282,
+    "56": 30882,
+    "57": 31762,
+    "58": 32920,
+    "59": 34360,
+    "60": 35934,
+    "61": 37266,
+    "62": 38372,
+    "63": 39064,
+    "64": 39535,
+    "65": 39800,
+    "66": 39944,
+    "67": 39989,
+    "68": 40000,
+    "69": 40001,
+    "70": 40002,
+    "71": 40089,
+    "72": 40282,
+    "73": 40882,
+    "74": 41762,
+    "75": 42920,
+    "76": 44360,
+    "77": 45934,
+    "78": 47266,
+    "79": 48372,
+    "80": 49064,
+    "81": 49535,
+    "82": 49800,
+    "83": 49944,
+    "84": 49989,
+    "85": 50000,
+    "86": 50001,
+    "87": 50002,
+    "88": 50089,
+    "89": 50282,
+    "90": 50882,
+    "91": 51762,
+    "92": 52920,
+    "93": 54360,
+    "94": 55934,
+    "95": 57266,
+    "96": 58372,
+    "97": 59064,
+    "98": 59535,
+    "99": 59800,
+    "100": 59944,
+    "101": 59989,
+    "102": 60000,
+    "103": 60001,
+    "104": 60002,
+    "105": 60089,
+    "106": 60282,
+    "107": 60882,
+    "108": 61762,
+    "109": 62920,
+    "110": 64360,
+    "111": 65934,
+    "112": 67266,
+    "113": 68372,
+    "114": 69064,
+    "115": 69535,
+    "116": 69800,
+    "117": 69944,
+    "118": 69989,
+    "119": 70000,
+    "120": 70001,
+    "121": 70002,
+    "122": 70089,
+    "123": 70282,
+    "124": 70882,
+    "125": 71762,
+    "126": 72920,
+    "127": 74360,
+    "128": 75934,
+    "129": 77266,
+    "130": 78372,
+    "131": 79064,
+    "132": 79535,
+    "133": 79800,
+    "134": 79944,
+    "135": 79989,
+    "136": 80000,
+    "137": 80001,
+    "138": 80002,
+    "139": 80089,
+    "140": 80282,
+    "141": 80882,
+    "142": 81762,
+    "143": 82920,
+    "144": 84360,
+    "145": 85934,
+    "146": 87266,
+    "147": 88372,
+    "148": 89064,
+    "149": 89535,
+    "150": 89800,
+    "151": 89944,
+    "152": 89989,
+    "153": 90000,
+    "154": 90001,
+    "155": 90002,
+    "156": 90089,
+    "157": 90282,
+    "158": 90882,
+    "159": 91762,
+    "160": 92920,
+    "161": 94360,
+    "162": 95934,
+    "163": 97266,
+    "164": 98372,
+    "165": 99064,
+    "166": 99535,
+    "167": 99800,
+    "168": 99944,
+    "169": 99989,
+    "170": 100000,
+    "171": 100001,
+    "172": 100002
+   }
+  },
+  "dag_1e4_m2": {
+   "acyclic_prediction": {
+    "cycle": false,
+    "L": 29,
+    "iterations": 30,
+    "size": 1032884,
+    "vertices": 10000,
+    "edges": 14998,
+    "deepest": 9317
+   },
+   "limits": {
+    "MySQL/10": {
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "MySQL/15": {
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 16 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 16 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "MySQL/20": {
+     "status": "limit",
+     "result": null,
+     "stdout": "Error\t3636\tRecursive query aborted after 21 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "ERROR 3636 (HY000) at line 1: Recursive query aborted after 21 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "MariaDB/10": {
+     "status": "limit",
+     "result": [
+      200577,
+      11
+     ],
+     "stdout": "200577\t11\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete",
+     "stderr": ""
+    },
+    "MariaDB/15": {
+     "status": "limit",
+     "result": [
+      910957,
+      16
+     ],
+     "stdout": "910957\t16\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 15. The query result may be incomplete",
+     "stderr": ""
+    },
+    "MariaDB/20": {
+     "status": "limit",
+     "result": [
+      3883637,
+      21
+     ],
+     "stdout": "3883637\t21\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 20. The query result may be incomplete",
+     "stderr": ""
+    }
+   },
+   "predicted_rows_after_layers": {
+    "1": 1,
+    "2": 2,
+    "3": 92,
+    "4": 451,
+    "5": 1938,
+    "6": 5689,
+    "7": 14753,
+    "8": 32914,
+    "9": 67312,
+    "10": 121870,
+    "11": 200577,
+    "12": 302072,
+    "13": 423748,
+    "14": 562088,
+    "15": 720433,
+    "16": 910957,
+    "17": 1165373,
+    "18": 1523751,
+    "19": 2047024,
+    "20": 2800574,
+    "21": 3883637,
+    "22": 5457464
+   }
+  }
+ }
+}

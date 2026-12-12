@@ -1,0 +1,2 @@
+MySQL {'UNION': {'pairs': 1028488, 'cycles': 0, 'time_s': 6.747896}, 'UNION ALL': {'pairs': 1028488, 'cycles': 0, 'time_s': 3.563938}}
+MariaDB {'UNION': {'pairs': 1028488, 'cycles': 0, 'time_s': 11.825248}, 'UNION ALL': {'pairs': 1028488, 'cycles': 0, 'time_s': 4.214115}}

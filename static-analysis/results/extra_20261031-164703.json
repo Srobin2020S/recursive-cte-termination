@@ -1,0 +1,166 @@
+{
+ "_meta": {
+  "started": "2026-10-31T16:45:50+02:00",
+  "argv": [],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   2.26123046875,
+   1.5947265625,
+   1.02685546875
+  ],
+  "git_commit": "f71929b",
+  "script_modified": false,
+  "repeat": 3,
+  "timeout_s": 10,
+  "K": 2654435761,
+  "script": "extra_tests.py"
+ },
+ "overflow": {
+  "PostgreSQL": {
+   "integer": {
+    "stdout": "",
+    "stderr": "ERROR:  integer out of range"
+   },
+   "bigint": {
+    "stdout": "",
+    "stderr": "ERROR:  bigint out of range"
+   },
+   "numeric": {
+    "stdout": "30|numeric|1073741824\n31|numeric|2147483648\n62|numeric|4611686018427387904\n63|numeric|9223372036854775808\n64|numeric|18446744073709551616\n70|numeric|1180591620717411303424",
+    "stderr": ""
+   }
+  },
+  "SQLite": {
+   "integer": {
+    "rows": [
+     [
+      30,
+      "integer",
+      1073741824
+     ],
+     [
+      31,
+      "integer",
+      2147483648
+     ],
+     [
+      62,
+      "integer",
+      4611686018427387904
+     ],
+     [
+      63,
+      "real",
+      9.223372036854776e+18
+     ],
+     [
+      64,
+      "real",
+      1.8446744073709552e+19
+     ],
+     [
+      70,
+      "real",
+      1.1805916207174113e+21
+     ]
+    ]
+   }
+  },
+  "MySQL": {
+   "bigint": {
+    "stdout": "",
+    "stderr": "ERROR 1690 (22003) at line 1: BIGINT value is out of range in '(`r`.`n` * 2)'"
+   }
+  },
+  "MariaDB": {
+   "bigint": {
+    "stdout": "",
+    "stderr": "ERROR 1264 (22003) at line 1: Out of range value for column 'n' at row 32"
+   }
+  }
+ },
+ "check_constraint": {
+  "PostgreSQL": {
+   "stdout": "1|\n2|1\n3|2",
+   "stderr": "ERROR:  new row for relation \"e_chk\" violates check constraint \"e_chk_check\"\nDETAIL:  Failing row contains (1, 3)."
+  },
+  "SQLite": {
+   "update": "rejected",
+   "error": "CHECK constraint failed: manager_id < id",
+   "rows": [
+    [
+     1,
+     null
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  "MySQL": {
+   "stdout": "1\tNULL\n2\t1\n3\t2",
+   "stderr": "ERROR 3819 (HY000) at line 4: Check constraint 'e_chk_chk_1' is violated."
+  },
+  "MariaDB": {
+   "stdout": "1\tNULL\n2\t1\n3\t2",
+   "stderr": "--------------\nUPDATE e_chk SET manager_id = 3 WHERE id = 1\n--------------\n\nERROR 4025 (23000) at line 4: CONSTRAINT `CONSTRAINT_1` failed for `cte_chk`.`e_chk`"
+  }
+ },
+ "tc_full": {
+  "N": 100000,
+  "deepest": 94563,
+  "SQLite": {
+   "tree": {
+    "pairs": 1028488,
+    "cycle_pairs": 0,
+    "t": 2.8961015249988122,
+    "runs": [
+     2.900779726998735,
+     2.6327598390016647,
+     2.8961015249988122
+    ]
+   },
+   "cyclic": {
+    "pairs": 3325894,
+    "cycle_pairs": 26,
+    "t": 9.668758801002696,
+    "runs": [
+     9.668758801002696,
+     9.135079587998916,
+     9.990718638000544
+    ]
+   },
+   "version": "3.46.1"
+  },
+  "PostgreSQL": {
+   "tree": {
+    "pairs": 1028488,
+    "cycle_pairs": 0,
+    "t": 2.785144,
+    "runs": [
+     3.9100639999999998,
+     2.751579,
+     2.785144
+    ]
+   },
+   "cyclic": {
+    "pairs": 3325894,
+    "cycle_pairs": 26,
+    "t": 6.765676,
+    "runs": [
+     7.710089,
+     6.765676,
+     6.756783
+    ]
+   },
+   "version": "17.6 (Debian 17.6-1.pgdg13+1)"
+  }
+ }
+}

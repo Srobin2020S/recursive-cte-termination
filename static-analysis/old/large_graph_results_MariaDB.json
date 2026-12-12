@@ -1,0 +1,48 @@
+{
+ "10000": {
+  "prediction": {
+   "cycle": false,
+   "L": 16,
+   "iterations": 17,
+   "size": 10000,
+   "vertices": 10000,
+   "deepest": 6134
+  },
+  "prediction_cyclic": {
+   "cycle": true
+  },
+  "MariaDB": {
+   "rows": 10000,
+   "iterations": 17,
+   "t_hier": 0.019547,
+   "cycle": 0,
+   "t_cycle": 0.163602,
+   "cycle_cyclic": 1,
+   "t_cycle_cyclic": 0.431392,
+   "cyclic_union_all": "timeout"
+  }
+ },
+ "100000": {
+  "prediction": {
+   "cycle": false,
+   "L": 25,
+   "iterations": 26,
+   "size": 100000,
+   "vertices": 100000,
+   "deepest": 94563
+  },
+  "prediction_cyclic": {
+   "cycle": true
+  },
+  "MariaDB": {
+   "rows": 100000,
+   "iterations": 26,
+   "t_hier": 0.20147,
+   "cycle": 0,
+   "t_cycle": 10.708514,
+   "cycle_cyclic": 1,
+   "t_cycle_cyclic": 47.515751,
+   "cyclic_union_all": "timeout"
+  }
+ }
+}

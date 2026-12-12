@@ -1,0 +1,92 @@
+{
+ "_meta": {
+  "started": "2026-11-22T17:30:26+02:00",
+  "argv": [],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   1.158203125,
+   1.33447265625,
+   1.3671875
+  ],
+  "git_commit": "7622392",
+  "script_modified": false,
+  "repeat": 3,
+  "timeout_s": 10,
+  "K": 2654435761,
+  "script": "restrictions_tests.py"
+ },
+ "versions": {
+  "SQLite": "3.54.1",
+  "PostgreSQL": "19.0 (Debian 19.0-1.pgdg13+1)",
+  "MySQL": "26.10.0",
+  "MariaDB": "13.0.2-MariaDB-ubu2604"
+ },
+ "distinct": {
+  "PostgreSQL": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT DISTINCT n + 1 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "3"
+  },
+  "SQLite": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT DISTINCT n + 1 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": [
+    [
+     3
+    ]
+   ]
+  },
+  "MySQL": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT DISTINCT n + 1 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "error": "ERROR 1235 (42000) at line 1: This version of MySQL doesn't yet support 'ORDER BY / LIMIT / SELECT DISTINCT in recursive query block of Common Table Expression'"
+  },
+  "MariaDB": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT DISTINCT n + 1 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "2000"
+  }
+ },
+ "two_recursive_selects": {
+  "PostgreSQL": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM h WHERE n < 3 UNION ALL SELECT n + 10 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "error": "ERROR:  recursive reference to query \"h\" must not appear within its non-recursive term\nLINE 1: ...IVE h(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM h WHERE n ...\n                                                             ^"
+  },
+  "SQLite": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM h WHERE n < 3 UNION ALL SELECT n + 10 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": [
+    [
+     5
+    ]
+   ]
+  },
+  "MySQL": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM h WHERE n < 3 UNION ALL SELECT n + 10 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "5"
+  },
+  "MariaDB": {
+   "query": "WITH RECURSIVE h(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM h WHERE n < 3 UNION ALL SELECT n + 10 FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "5"
+  }
+ },
+ "nondeterministic": {
+  "PostgreSQL": {
+   "query": "WITH RECURSIVE h(n, r) AS (SELECT 1, CAST(0 AS double precision) UNION ALL SELECT n + 1, random() FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "3"
+  },
+  "SQLite": {
+   "query": "WITH RECURSIVE h(n, r) AS (SELECT 1, 0.0 UNION ALL SELECT n + 1, random() FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": [
+    [
+     3
+    ]
+   ]
+  },
+  "MySQL": {
+   "query": "WITH RECURSIVE h(n, r) AS (SELECT 1, 0e0 UNION ALL SELECT n + 1, RAND() FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "3"
+  },
+  "MariaDB": {
+   "query": "WITH RECURSIVE h(n, r) AS (SELECT 1, 0e0 UNION ALL SELECT n + 1, RAND() FROM h WHERE n < 3) SELECT COUNT(*) FROM h",
+   "result": "3"
+  }
+ }
+}

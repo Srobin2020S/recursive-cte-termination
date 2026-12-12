@@ -1,0 +1,4 @@
+distinct_semantics.sql, run on 2026-10-29.
+
+PostgreSQL 17.6: a 1, b 1, c 1, d 1   (DISTINCT over the whole working table {a, b})
+SQLite 3.46.1:   a 1, b 1, c 2, d 2   (DISTINCT over the result for each row separately)

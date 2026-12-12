@@ -1,0 +1,435 @@
+{
+ "_meta": {
+  "started": "2026-11-22T18:17:36+02:00",
+  "argv": [
+   "data/go/go-basic.obo",
+   "--repeat=5"
+  ],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   1.953125,
+   1.65771484375,
+   1.3671875
+  ],
+  "git_commit": "f84f39e",
+  "script_modified": false,
+  "repeat": 5,
+  "timeout_s": 10,
+  "K": 2654435761,
+  "script": "go_graph.py",
+  "go_file": "go-basic.obo",
+  "go_sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc",
+  "go_data_version": "releases/2026-07-26",
+  "terms": 38092,
+  "is_a_edges": 57456,
+  "is_a_to_obsolete_dropped": 0,
+  "roots_without_parents": [
+   "GO:0003674",
+   "GO:0005575",
+   "GO:0008150"
+  ],
+  "max_rows": 1000000
+ },
+ "roots": {
+  "biological_process": {
+   "term": "GO:0008150",
+   "prediction": {
+    "cycle": false,
+    "L": 16,
+    "iterations": 17,
+    "size": 195559,
+    "vertices": 23974,
+    "edges": 57456,
+    "deepest": 61623,
+    "t_alg": 0.04625577300066652,
+    "t_alg_runs": [
+     0.050617963999684434,
+     0.04625577300066652,
+     0.046059497999522137,
+     0.04599200499978906,
+     0.05057768400001805
+    ]
+   }
+  },
+  "molecular_function": {
+   "term": "GO:0003674",
+   "prediction": {
+    "cycle": false,
+    "L": 12,
+    "iterations": 13,
+    "size": 18616,
+    "vertices": 10041,
+    "edges": 57456,
+    "deepest": 5219,
+    "t_alg": 0.02078383000116446,
+    "t_alg_runs": [
+     0.020079335999980685,
+     0.02078383000116446,
+     0.019838057000015397,
+     0.02194802099984372,
+     0.021287578998453682
+    ]
+   }
+  },
+  "cellular_component": {
+   "term": "GO:0005575",
+   "prediction": {
+    "cycle": false,
+    "L": 11,
+    "iterations": 12,
+    "size": 6288,
+    "vertices": 4077,
+    "edges": 57456,
+    "deepest": 33654,
+    "t_alg": 0.01497374199971091,
+    "t_alg_runs": [
+     0.015454561000296962,
+     0.02007185700131231,
+     0.014811864999501267,
+     0.014669235000837944,
+     0.01497374199971091
+    ]
+   }
+  }
+ },
+ "selected": {
+  "biological_process": {
+   "term": "GO:0008150",
+   "prediction": {
+    "cycle": false,
+    "L": 16,
+    "iterations": 17,
+    "size": 195559,
+    "vertices": 23974,
+    "edges": 57456,
+    "deepest": 61623,
+    "t_alg": 0.05084936999992351,
+    "t_alg_runs": [
+     0.05359752700132958,
+     0.05001963099857676,
+     0.05084936999992351,
+     0.04609548400003405,
+     0.058827560000281665
+    ]
+   }
+  },
+  "molecular_function": {
+   "term": "GO:0003674",
+   "prediction": {
+    "cycle": false,
+    "L": 12,
+    "iterations": 13,
+    "size": 18616,
+    "vertices": 10041,
+    "edges": 57456,
+    "deepest": 5219,
+    "t_alg": 0.023051814998325426,
+    "t_alg_runs": [
+     0.02202816400131269,
+     0.028873980001662858,
+     0.023051814998325426,
+     0.02610064599866746,
+     0.021138796000741422
+    ]
+   }
+  },
+  "cellular_component": {
+   "term": "GO:0005575",
+   "prediction": {
+    "cycle": false,
+    "L": 11,
+    "iterations": 12,
+    "size": 6288,
+    "vertices": 4077,
+    "edges": 57456,
+    "deepest": 33654,
+    "t_alg": 0.014897714001563145,
+    "t_alg_runs": [
+     0.015005313998699421,
+     0.014632768999945256,
+     0.014897714001563145,
+     0.014772423999602324,
+     0.018434966001223074
+    ]
+   }
+  }
+ },
+ "SQLite": {
+  "per_anchor": {
+   "8150": {
+    "rows": 195559,
+    "depth_iterations": 17,
+    "t_hier": 0.18687163400136342,
+    "runs": [
+     0.18716678400051023,
+     0.18687163400136342,
+     0.19111309200161486,
+     0.18628610299856518,
+     0.18518803199913236
+    ]
+   },
+   "3674": {
+    "rows": 18616,
+    "depth_iterations": 13,
+    "t_hier": 0.01723343699995894,
+    "runs": [
+     0.017450475999794435,
+     0.01696442699903855,
+     0.017249112999706995,
+     0.01723343699995894,
+     0.016952189998846734
+    ]
+   },
+   "5575": {
+    "rows": 6288,
+    "depth_iterations": 12,
+    "t_hier": 0.0056241170004796,
+    "runs": [
+     0.006056142001398257,
+     0.0056241170004796,
+     0.005583955000474816,
+     0.005990411000311724,
+     0.00558689100034826
+    ]
+   }
+  },
+  "version": "3.54.1"
+ },
+ "PostgreSQL": {
+  "per_anchor": {
+   "8150": {
+    "rows": 195559,
+    "depth_iterations": 17,
+    "t_hier": 0.463569,
+    "runs": [
+     0.35026100000000004,
+     0.482979,
+     0.330625,
+     0.555144,
+     0.463569
+    ],
+    "operational_iterations": 17
+   },
+   "3674": {
+    "rows": 18616,
+    "depth_iterations": 13,
+    "t_hier": 0.070345,
+    "runs": [
+     0.075413,
+     0.0713,
+     0.070345,
+     0.06840900000000001,
+     0.043896
+    ],
+    "operational_iterations": 13
+   },
+   "5575": {
+    "rows": 6288,
+    "depth_iterations": 12,
+    "t_hier": 0.024553000000000002,
+    "runs": [
+     0.028961999999999998,
+     0.024277,
+     0.024492,
+     0.024553000000000002,
+     0.024812
+    ],
+    "operational_iterations": 12
+   }
+  },
+  "roots_with_timeout": {},
+  "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+ },
+ "MySQL": {
+  "per_anchor": {
+   "8150": {
+    "rows": 195559,
+    "depth_iterations": 17,
+    "t_hier": 0.478274,
+    "runs": [
+     0.665693,
+     0.476133,
+     0.478274,
+     0.475348,
+     0.498047
+    ],
+    "operational_iterations": 17,
+    "limits": {
+     "15": {
+      "limit_hit": true,
+      "stdout": "Error\t3636\tRecursive query aborted after 16 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 16 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+     },
+     "16": {
+      "limit_hit": true,
+      "stdout": "Error\t3636\tRecursive query aborted after 17 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 17 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+     },
+     "17": {
+      "limit_hit": false,
+      "stdout": "195559\t17",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure."
+     }
+    }
+   },
+   "3674": {
+    "rows": 18616,
+    "depth_iterations": 13,
+    "t_hier": 0.060946,
+    "runs": [
+     0.085532,
+     0.082856,
+     0.060946,
+     0.045636,
+     0.046495
+    ],
+    "operational_iterations": 13,
+    "limits": {
+     "11": {
+      "limit_hit": true,
+      "stdout": "Error\t3636\tRecursive query aborted after 12 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 12 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+     },
+     "12": {
+      "limit_hit": true,
+      "stdout": "Error\t3636\tRecursive query aborted after 13 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 13 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+     },
+     "13": {
+      "limit_hit": false,
+      "stdout": "18616\t13",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure."
+     }
+    }
+   },
+   "5575": {
+    "rows": 6288,
+    "depth_iterations": 12,
+    "t_hier": 0.050626,
+    "runs": [
+     0.055653,
+     0.050626,
+     0.050065,
+     0.051744,
+     0.049648
+    ],
+    "operational_iterations": 12,
+    "limits": {
+     "10": {
+      "limit_hit": true,
+      "stdout": "Error\t3636\tRecursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 11 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+     },
+     "11": {
+      "limit_hit": true,
+      "stdout": "Error\t3636\tRecursive query aborted after 12 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 12 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+     },
+     "12": {
+      "limit_hit": false,
+      "stdout": "6288\t12",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure."
+     }
+    }
+   }
+  },
+  "version": "26.10.0"
+ },
+ "MariaDB": {
+  "per_anchor": {
+   "8150": {
+    "rows": 195559,
+    "depth_iterations": 17,
+    "t_hier": 0.425335,
+    "runs": [
+     0.7868,
+     0.425335,
+     0.423358,
+     0.421494,
+     0.432786
+    ],
+    "operational_iterations": 17,
+    "limits": {
+     "15": {
+      "limit_hit": true,
+      "stdout": "195519\t16\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 15. The query result may be incomplete",
+      "stderr": ""
+     },
+     "16": {
+      "limit_hit": true,
+      "stdout": "195559\t17\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 16. The query result may be incomplete",
+      "stderr": ""
+     },
+     "17": {
+      "limit_hit": false,
+      "stdout": "195559\t17",
+      "stderr": ""
+     }
+    }
+   },
+   "3674": {
+    "rows": 18616,
+    "depth_iterations": 13,
+    "t_hier": 0.075457,
+    "runs": [
+     0.133277,
+     0.128659,
+     0.075457,
+     0.040279,
+     0.042306
+    ],
+    "operational_iterations": 13,
+    "limits": {
+     "11": {
+      "limit_hit": true,
+      "stdout": "18614\t12\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 11. The query result may be incomplete",
+      "stderr": ""
+     },
+     "12": {
+      "limit_hit": true,
+      "stdout": "18616\t13\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 12. The query result may be incomplete",
+      "stderr": ""
+     },
+     "13": {
+      "limit_hit": false,
+      "stdout": "18616\t13",
+      "stderr": ""
+     }
+    }
+   },
+   "5575": {
+    "rows": 6288,
+    "depth_iterations": 12,
+    "t_hier": 0.046264,
+    "runs": [
+     0.046264,
+     0.051992,
+     0.048112,
+     0.044039,
+     0.04383
+    ],
+    "operational_iterations": 12,
+    "limits": {
+     "10": {
+      "limit_hit": true,
+      "stdout": "6287\t11\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 10. The query result may be incomplete",
+      "stderr": ""
+     },
+     "11": {
+      "limit_hit": true,
+      "stdout": "6288\t12\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 11. The query result may be incomplete",
+      "stderr": ""
+     },
+     "12": {
+      "limit_hit": false,
+      "stdout": "6288\t12",
+      "stderr": ""
+     }
+    }
+   }
+  },
+  "version": "13.0.2-MariaDB-ubu2604"
+ }
+}

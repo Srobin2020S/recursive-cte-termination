@@ -1,0 +1,279 @@
+{
+ "_meta": {
+  "started": "2026-11-22T18:13:11+02:00",
+  "argv": [
+   "--repeat=5"
+  ],
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "load_avg": [
+   2.01904296875,
+   1.5400390625,
+   1.26611328125
+  ],
+  "git_commit": "c37160f",
+  "script_modified": false,
+  "repeat": 5,
+  "timeout_s": 10,
+  "K": 2654435761,
+  "script": "dag_graph.py",
+  "K2": 2246822519,
+  "configs": [
+   [
+    10000,
+    2
+   ],
+   [
+    100000,
+    3
+   ]
+  ]
+ },
+ "10000_m2": {
+  "prediction": {
+   "cycle": false,
+   "L": 29,
+   "iterations": 30,
+   "size": 1032884,
+   "vertices": 10000,
+   "edges": 14998,
+   "deepest": 9317,
+   "t_alg": 0.0395505080014118,
+   "t_alg_runs": [
+    0.07170785800008161,
+    0.061874418999650516,
+    0.0395505080014118,
+    0.02012222299890709,
+    0.017123870000432362
+   ]
+  },
+  "prediction_cyclic": {
+   "cycle": true,
+   "t_alg": 0.0043792529995698715,
+   "t_alg_runs": [
+    0.0038033379987609806,
+    0.003897265998602961,
+    0.009023754000736517,
+    0.008580439000070328,
+    0.0043792529995698715
+   ]
+  },
+  "SQLite": {
+   "rows": 1032884,
+   "depth_iterations": 30,
+   "t_hier": 1.0599019530000078,
+   "runs": [
+    1.0855278929993801,
+    1.1065505919996212,
+    1.0485247449996677,
+    1.038166378999449,
+    1.0599019530000078
+   ],
+   "cyclic_union_all": "timeout",
+   "version": "3.54.1"
+  },
+  "PostgreSQL": {
+   "rows": 1032884,
+   "depth_iterations": 30,
+   "t_hier": 1.484679,
+   "runs": [
+    1.508244,
+    1.484679,
+    1.7211679999999998,
+    1.322404,
+    1.327708
+   ],
+   "operational_iterations": 30,
+   "cyclic_union_all": "timeout",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "MySQL": {
+   "rows": 1032884,
+   "depth_iterations": 30,
+   "t_hier": 3.112784,
+   "runs": [
+    3.553974,
+    2.94282,
+    3.141055,
+    3.112784,
+    2.978186
+   ],
+   "operational_iterations": 30,
+   "limits": {
+    "28": {
+     "limit_hit": true,
+     "stdout": "Error\t3636\tRecursive query aborted after 29 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 29 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "29": {
+     "limit_hit": true,
+     "stdout": "Error\t3636\tRecursive query aborted after 30 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 30 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "30": {
+     "limit_hit": false,
+     "stdout": "1032884\t30",
+     "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure."
+    }
+   },
+   "cyclic_union_all": "timeout",
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "rows": 1032884,
+   "depth_iterations": 30,
+   "t_hier": 2.160816,
+   "runs": [
+    2.296279,
+    2.411595,
+    2.160816,
+    2.114953,
+    2.107962
+   ],
+   "operational_iterations": 30,
+   "limits": {
+    "28": {
+     "limit_hit": true,
+     "stdout": "1032883\t29\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 28. The query result may be incomplete",
+     "stderr": ""
+    },
+    "29": {
+     "limit_hit": true,
+     "stdout": "1032884\t30\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 29. The query result may be incomplete",
+     "stderr": ""
+    },
+    "30": {
+     "limit_hit": false,
+     "stdout": "1032884\t30",
+     "stderr": ""
+    }
+   },
+   "cyclic_union_all": "completed",
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ },
+ "100000_m3": {
+  "prediction": {
+   "cycle": false,
+   "L": 29,
+   "iterations": 30,
+   "size": 1411864,
+   "vertices": 100000,
+   "edges": 133331,
+   "deepest": 65019,
+   "t_alg": 0.21382515999903262,
+   "t_alg_runs": [
+    0.24334497200106853,
+    0.21019757700014452,
+    0.20966962999955285,
+    0.21404499900017981,
+    0.21382515999903262
+   ]
+  },
+  "prediction_cyclic": {
+   "cycle": true,
+   "t_alg": 0.03428860399981204,
+   "t_alg_runs": [
+    0.03218883800036565,
+    0.03428860399981204,
+    0.03912536600000749,
+    0.03081334099988453,
+    0.03458919700096885
+   ]
+  },
+  "SQLite": {
+   "rows": 1411864,
+   "depth_iterations": 30,
+   "t_hier": 1.707734588000676,
+   "runs": [
+    1.7176107350005623,
+    1.7176739030001045,
+    1.707734588000676,
+    1.7063331270001072,
+    1.6970756530008657
+   ],
+   "cyclic_union_all": "timeout",
+   "version": "3.54.1"
+  },
+  "PostgreSQL": {
+   "rows": 1411864,
+   "depth_iterations": 30,
+   "t_hier": 2.1973339999999997,
+   "runs": [
+    2.196286,
+    2.352882,
+    2.189201,
+    2.3557979999999996,
+    2.1973339999999997
+   ],
+   "operational_iterations": 30,
+   "cyclic_union_all": "timeout",
+   "version": "19.0 (Debian 19.0-1.pgdg13+1)"
+  },
+  "MySQL": {
+   "rows": 1411864,
+   "depth_iterations": 30,
+   "t_hier": 5.210054,
+   "runs": [
+    5.54391,
+    5.006822,
+    5.169641,
+    5.210054,
+    5.498791
+   ],
+   "operational_iterations": 30,
+   "limits": {
+    "28": {
+     "limit_hit": true,
+     "stdout": "Error\t3636\tRecursive query aborted after 29 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 29 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "29": {
+     "limit_hit": true,
+     "stdout": "Error\t3636\tRecursive query aborted after 30 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+     "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 3636 (HY000) at line 1: Recursive query aborted after 30 iterations. Try increasing @@cte_max_recursion_depth to a larger value."
+    },
+    "30": {
+     "limit_hit": false,
+     "stdout": "1411864\t30",
+     "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure."
+    }
+   },
+   "cyclic_union_all": "timeout",
+   "version": "26.10.0"
+  },
+  "MariaDB": {
+   "rows": 1411864,
+   "depth_iterations": 30,
+   "t_hier": 6.168977,
+   "runs": [
+    6.674368,
+    6.12576,
+    6.262474,
+    5.975499,
+    6.168977
+   ],
+   "operational_iterations": 30,
+   "limits": {
+    "28": {
+     "limit_hit": true,
+     "stdout": "1411858\t29\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 28. The query result may be incomplete",
+     "stderr": ""
+    },
+    "29": {
+     "limit_hit": true,
+     "stdout": "1411864\t30\nWarning\t1931\tQuery execution was interrupted. The query exceeded max_recursive_iterations = 29. The query result may be incomplete",
+     "stderr": ""
+    },
+    "30": {
+     "limit_hit": false,
+     "stdout": "1411864\t30",
+     "stderr": ""
+    }
+   },
+   "cyclic_union_all": "completed",
+   "version": "13.0.2-MariaDB-ubu2604"
+  }
+ }
+}

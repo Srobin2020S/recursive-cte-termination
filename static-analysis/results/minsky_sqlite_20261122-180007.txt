@@ -1,0 +1,4 @@
+SQLite 3.54.1
+a=4: completed, 6 rows, last (0, 0, 0)
+a=6: completed, 8 rows, last (0, 0, 0)
+a=5: interrupted (timeout 2 s)
